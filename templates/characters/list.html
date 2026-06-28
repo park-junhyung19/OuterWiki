@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+
+<main class="character-page">
+  <aside class="character-filter-top">
+    <h2>필터</h2>
+    <div class="filter-container">
+      <div class="filter-group">
+        <span class="filter-label">태생 성급</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.rarity %}
+          <li>
+            <a class="game-btn {% if item.active %}active{% endif %}" href="{{ item.url }}">
+              {% if item.label == "전체" %}
+                <span class="btn-text">전체</span>
+              {% else %}
+                <div class="star-group">
+                  {% with ""|center:item.label as range %}
+                  {% for _ in range %}
+                    <img src="/static/icon/star.jpg" class="filter-star" alt="star">
+                  {% endfor %}
+                  {% endwith %}
+                </div>
+              {% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">속성</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.attribute %}
+          <li>
+            <a class="game-btn {% if item.label != '전체' %}square-btn{% endif %} {% if item.active %}active{% endif %}" href="{{ item.url }}" title="{{ item.label }}">
+              {% if item.label == "전체" %}
+                <span class="btn-text">전체</span>
+              {% else %}
+                <img src="/static/icon/{{ item.label }}.webp" class="filter-icon" alt="{{ item.label }}">
+              {% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">직업군</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.job %}
+          <li>
+            <a class="game-btn {% if item.label != '전체' %}square-btn{% endif %} {% if item.active %}active{% endif %}" href="{{ item.url }}" title="{{ item.label }}">
+              {% if item.label == "전체" %}
+                <span class="btn-text">전체</span>
+              {% else %}
+                <img src="/static/icon/{{ item.label }}.webp" class="filter-icon" alt="{{ item.label }}">
+              {% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">체인</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.chain %}
+          <li>
+            <a class="game-btn {% if item.active %}active{% endif %}" href="{{ item.url }}">
+              <span class="btn-text">{{ item.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="filter-group last-group">
+        <span class="filter-label">모집 유형</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.availability %}
+          <li>
+            <a class="game-btn {% if item.active %}active{% endif %}" href="{{ item.url }}">
+              <span class="btn-text">{{ item.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <section class="character-list">
+    <ul class="character-grid">
+      {% if characters %}
+        {# 정렬 로직 (기존 유지) #}
+        {% for c in characters|dictsortreversed:"rarity" %}{% if c.availability == 'COLLAB' %}
+          <li><a href="#" class="js-open-char" data-char-id="{{ c.id }}"><div class="char-card"><div class="char-img-wrap">{% if c.image %}<img src="{{ c.image.url }}">{% endif %}<div class="char-badge badge-collab">COLLAB</div></div><div class="char-name">{{ c.name }}</div></div></a></li>
+        {% endif %}{% endfor %}
+        {% for c in characters|dictsortreversed:"rarity" %}{% if c.availability == 'SEASONAL' %}
+          <li><a href="#" class="js-open-char" data-char-id="{{ c.id }}"><div class="char-card"><div class="char-img-wrap">{% if c.image %}<img src="{{ c.image.url }}">{% endif %}<div class="char-badge badge-seasonal">SEASON</div></div><div class="char-name">{{ c.name }}</div></div></a></li>
+        {% endif %}{% endfor %}
+        {% for c in characters|dictsortreversed:"rarity" %}{% if c.availability != 'PERMANENT' and c.availability != 'SEASONAL' and c.availability != 'DEMIURGE' and c.availability != 'COLLAB' %}
+          <li><a href="#" class="js-open-char" data-char-id="{{ c.id }}"><div class="char-card"><div class="char-img-wrap">{% if c.image %}<img src="{{ c.image.url }}">{% endif %}<div class="char-badge badge-limited">LIMITED</div></div><div class="char-name">{{ c.name }}</div></div></a></li>
+        {% endif %}{% endfor %}
+        {% for c in characters|dictsortreversed:"rarity" %}{% if c.availability == 'DEMIURGE' %}
+          <li><a href="#" class="js-open-char" data-char-id="{{ c.id }}"><div class="char-card"><div class="char-img-wrap">{% if c.image %}<img src="{{ c.image.url }}">{% endif %}<div class="char-badge badge-demiurge">DEMIURGE</div></div><div class="char-name">{{ c.name }}</div></div></a></li>
+        {% endif %}{% endfor %}
+        {% for c in characters|dictsortreversed:"rarity" %}{% if c.availability == 'PERMANENT' %}
+          <li><a href="#" class="js-open-char" data-char-id="{{ c.id }}"><div class="char-card"><div class="char-img-wrap">{% if c.image %}<img src="{{ c.image.url }}">{% endif %}</div><div class="char-name">{{ c.name }}</div></div></a></li>
+        {% endif %}{% endfor %}
+      {% else %}
+        <li style="color:#94a3b8; grid-column: 1/-1; text-align: center; padding: 40px;">조건에 맞는 캐릭터가 없습니다.</li>
+      {% endif %}
+    </ul>
+  </section>
+</main>
+
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+  body { font-family: 'Pretendard', sans-serif; background-color: #0f1115; color: #e2e8f0; }
+  
+  /* [수정 1] 불필요한 여백 제거 (base.html의 패딩만 사용) */
+  .character-page { 
+      display: block; 
+      width: 100%; 
+      max-width: 1100px; 
+      margin: 0 auto; /* 상하 40px -> 0으로 축소 */
+      padding: 0;     /* 좌우 20px -> 0으로 제거 (base.html이 이미 잡아줌) */
+  }
+
+  /* [수정 2] 필터박스 다이어트 */
+  .character-filter-top { 
+      width: 100%; 
+      background: rgba(30, 41, 59, 0.7); 
+      backdrop-filter: blur(12px); 
+      border-radius: 16px; 
+      padding: 20px; /* 24px 32px -> 20px로 축소 */
+      margin-bottom: 24px; /* 40px -> 24px로 축소 */
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); 
+  }
+  
+  .filter-group { display: flex; align-items: center; gap: 24px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .filter-label { width: 70px; font-size: 14px; color: #94a3b8; font-weight: 600; flex-shrink: 0; }
+  .filter-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  
+  .game-btn { display: flex; align-items: center; justify-content: center; height: 36px; min-width: 48px; padding: 0 14px; background: linear-gradient(145deg, #2d3748, #232b38); border: none; border-radius: 8px; color: #cbd5e0; text-decoration: none; font-size: 13px; font-weight: 700; transition: all 0.2s ease; }
+  .game-btn.square-btn { width: 36px; min-width: 36px; padding: 0; }
+  .game-btn:hover { transform: translateY(-2px); background: #374151; color: #fff; }
+  .game-btn.active { background: #00e5ff; color: #0f172a; box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); }
+  
+  /* [수정 3] 그리드 최적화 (화면 꽉 차게) */
+  .character-grid {
+      list-style: none; margin: 0; padding: 0;
+      display: grid;
+      /* 화면 크기에 따라 110px 이상 크기로 자동 조절 (빈 공간 제거) */
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
+      gap: 12px;
+      align-items: start;
+  }
+
+  .char-card { position: relative; border: 1px solid #334155; border-radius: 12px; overflow: hidden; background: #1e293b; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s; }
+  .char-card:hover { transform: translateY(-3px); border-color: #475569; }
+  .char-img-wrap { position: relative; background: #0f172a; aspect-ratio: 3/5; overflow: hidden; }
+  .char-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .char-badge { position: absolute; top: 6px; left: 6px; padding: 3px 8px; border-radius: 20px; font-size: 10px; font-weight: 800; color: #fff; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.2); }
+  
+  .badge-collab { border-color: #fbbf24; color: #fbbf24; }
+  .badge-seasonal { border-color: #22d3ee; color: #22d3ee; }
+  .badge-limited { border-color: #c084fc; color: #c084fc; }
+  .badge-demiurge { border-color: #f87171; color: #f87171; }
+  
+  .char-name { padding: 8px 4px; border-top: 1px solid #334155; background: #1e293b; font-weight: 700; font-size: 12px; text-align: center; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .filter-star { width: 14px; height: 14px; object-fit: contain; }
+  .filter-icon { width: 20px; height: 20px; object-fit: contain; }
+
+  @media (max-width: 768px) {
+      .filter-group { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 0; }
+      .filter-label { margin-bottom: 4px; }
+      /* 모바일에서는 그리드 간격 더 좁게 */
+      .character-grid { gap: 8px; }
+  }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// list.html 전용 스크립트는 필요 시 여기에 작성
+// 전역 모달 기능은 base.html에서 자동 처리됨
+</script>
+{% endblock %}

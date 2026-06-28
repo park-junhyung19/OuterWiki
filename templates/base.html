@@ -1,0 +1,457 @@
+{% load static %}
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}OuterWiki{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/characters.css' %}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  {% block extra_css %}{% endblock %}
+
+  <style>
+    /* [기본 설정 - 중요] 모든 요소의 크기 계산에 테두리와 패딩을 포함시킴 (잘림 방지 핵심) */
+    *, *::before, *::after {
+      box-sizing: border-box; 
+    }
+
+    body { 
+      background: #0f1115; 
+      color: #ffffff; 
+      font-family: 'Pretendard', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; 
+      line-height: 1.6; 
+      margin: 0; 
+    }
+    
+    /* [상단 네비게이션] */
+    header { background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: relative; top: 0; z-index: 100; }
+    nav a { padding: 8px 16px; border-radius: 20px; text-decoration: none; color: #333; transition: all 0.2s ease; font-weight: 500; }
+    nav a:hover { background: #e3f2fd; color: #1976d2; transform: translateY(-1px); }
+    
+    /* [푸터] */
+    footer { background: transparent; color: rgba(255,255,255,0.5); border-top: 1px solid rgba(255,255,255,0.1); }
+    main { min-height: calc(100vh - 140px); }
+
+    /* ========================================= */
+    /* [공통 디자인] 가이드 헤더 (Neon Style)    */
+    /* ========================================= */
+    :root { --accent-color: #00e5ff; --text-sub: #94a3b8; }
+
+    .op-guide-header { text-align: center; margin-bottom: 50px; border: 2px solid var(--accent-color); border-radius: 16px; padding: 40px 20px; background: rgba(0, 229, 255, 0.02); box-shadow: 0 0 20px rgba(0, 229, 255, 0.15); }
+    .op-guide-header__badge { display: inline-block; background: var(--accent-color); color: #000; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
+    .op-guide-header__title { font-size: 36px; margin: 10px 0 16px; font-weight: 900; line-height: 1.3; color: #fff; text-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
+    .text-highlight { color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.6); }
+    .op-guide-header__meta { font-size: 14px; color: #94a3b8; display: flex; justify-content: center; gap: 10px; align-items: center; }
+    .divider { color: rgba(255, 255, 255, 0.1); border: 0; border-top: 1px solid #334155; margin: 20px 0; }
+
+    /* ========================================= */
+    /* 🚀 공통 스킬 모달 CSS */
+    /* ========================================= */
+    .op-modal { position: fixed; inset: 0; display: none; z-index: 9999; justify-content: center; align-items: center; }
+    .op-modal.is-open { display: flex; }
+    
+    .op-modal__backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); }
+    
+    /* PC 패널 기본 스타일 */
+    .op-modal__panel { 
+        position: relative; width: 950px; max-width: 95%; height: 600px; margin: 0; 
+        background: #1e293b; color: #fff; border-radius: 16px; overflow: hidden; 
+        box-shadow: 0 20px 60px rgba(0,0,0,0.6); border: 1px solid #334155; 
+        display: flex; flex-direction: column; animation: popIn 0.2s ease-out forwards; 
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    
+    .op-modal__close { 
+        position: absolute; top: 15px; right: 20px; width: 36px; height: 36px; 
+        border-radius: 50%; border: none; background: rgba(0,0,0,0.3); color: #fff; 
+        cursor: pointer; font-size: 24px; z-index: 50; transition: .2s; 
+    }
+    .op-modal__close:hover { background: #ef4444; transform: rotate(90deg); }
+    
+    .modal-body-split { display: flex; height: 100%; }
+    
+    /* 캐릭터 이미지 (왼쪽) */
+    .char-visual-col { flex: 0.6; background: #0f172a; display: flex; align-items: center; justify-content: center; padding: 20px; position: relative; overflow: hidden; }
+    .char-full-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 0 20px rgba(0,0,0,0.5)); }
+    
+    /* 상세 정보 (오른쪽) */
+    .char-info-col { flex: 1.4; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; background: #1e293b; scrollbar-width: none; }
+    .char-info-col::-webkit-scrollbar { display: none; }
+    
+    .char-header-info { margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 15px; }
+    .modal-char-name { margin: 0; font-size: 24px; font-weight: 800; color: #fff; }
+    .char-tags-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .meta-row { display: flex; align-items: center; gap: 6px; }
+    .meta-icon { width: 30px; height: 30px; object-fit: contain; }
+    .meta-text { color: #94a3b8; font-size: 15px; font-weight: 600; }
+    
+    /* 스킬 아이콘 */
+    .skill-icons { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+    .skill-icon-btn { width: 60px; height: 60px; border-radius: 12px; border: 2px solid #334155; cursor: pointer; transition: all 0.2s; background: #0f172a; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .skill-icon-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .skill-icon-btn:hover { transform: translateY(-2px); border-color: #94a3b8; }
+    .skill-icon-btn.is-active { border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+    .skill-icon-btn.burst-trigger { border-color: #facc15; }
+    .skill-icon-btn.is-equip { border-color: #6366f1; }
+    .skill-icon-btn.is-equip.is-active { border-color: #a5b4fc; box-shadow: 0 0 10px rgba(165, 180, 252, 0.4); }
+    .skill-sep { width: 1px; height: 50px; background: #334155; margin: 8px 4px; }
+    
+    .skill-detail-card { flex: 1; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    .skill-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .skill-title-row h3 { margin: 0; font-size: 22px; color: #e2e8f0; }
+    .skill-slot-badge { font-size: 13px; background: #334155; padding: 4px 10px; border-radius: 4px; color: #cbd5e0; font-weight: bold; }
+    .skill-desc { font-size: 16px; line-height: 1.6; color: #cbd5e0; white-space: pre-wrap; margin-top: 0; }
+    
+    .effect-list-box { margin-top: 20px; padding-top: 15px; border-top: 1px solid #334155; }
+    .effect-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; font-size: 15px; color: #cbd5e0; line-height: 1.5; }
+    .effect-icon-img { width: 34px; height: 34px; border-radius: 6px; background: #000; object-fit: cover; flex-shrink: 0; margin-top: 2px; }
+    .txt-num { color: #38bdf8; font-weight: 700; }
+    
+    .equip-section { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .equip-section:last-child { border-bottom: none; }
+    .equip-label { margin: 0 0 6px; font-size: 14px; color: #94a3b8; }
+    
+    /* 버스트 및 장비 박스 */
+    .burst-wrapper { margin-top: 25px; background: rgba(250, 204, 21, 0.1); border: 1px solid #facc15; border-radius: 12px; padding: 16px; animation: slideUp 0.3s ease-out; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .burst-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .burst-label { font-weight: 900; color: #facc15; font-size: 14px; letter-spacing: 0.5px; }
+    .burst-ap { background: #000; color: #facc15; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+    .burst-grid { display: flex; flex-direction: column; gap: 8px; }
+    .burst-row { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; align-items: flex-start; }
+    .burst-row .badge { min-width: 45px; text-align: center; border-radius: 4px; color: #000; font-weight: bold; font-size: 11px; padding: 2px 0; margin-top: 2px; flex-shrink: 0; }
+    .lv1 .badge { background: #4ade80; } .lv2 .badge { background: #60a5fa; } .lv3 .badge { background: #facc15; }
+    .equip-wrapper { margin-top: 25px; background: rgba(99, 102, 241, 0.1); border: 1px solid #6366f1; border-radius: 12px; padding: 16px; animation: slideUp 0.3s ease-out; }
+    .equip-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .equip-label { font-weight: 900; color: #a5b4fc; font-size: 14px; letter-spacing: 0.5px; }
+    .equip-grid { display: flex; flex-direction: column; gap: 8px; }
+    .equip-row { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; align-items: flex-start; }
+    .equip-row .label { min-width: 70px; text-align: left; border-radius: 4px; color: #a5b4fc; font-weight: bold; font-size: 11px; padding: 2px 6px; margin-top: 2px; flex-shrink: 0; }
+    .equip-row .value { flex: 1; color: #cbd5e0; }
+
+    /* ===== [모바일 최적화] 안쪽 정렬 & 잘림 방지 패치 ===== */
+    @media (max-width: 768px) {
+        .op-modal__panel {
+            width: 90% !important; 
+            height: 85vh !important;
+            max-height: 85vh !important;
+            margin: 0 auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        
+        .modal-body-split {
+            flex-direction: column !important;
+            height: 100% !important;
+            overflow: hidden !important;
+        }
+        
+        .char-visual-col {
+            width: 100% !important;
+            height: 35% !important;
+            flex: none !important;
+            padding: 10px !important;
+            background: radial-gradient(circle, #1e293b 0%, #0f172a 100%) !important;
+            position: relative;
+        }
+        
+        .char-full-img {
+            max-height: 100% !important;
+            width: auto !important;
+            object-fit: contain !important;
+        }
+        
+        /* 정보 영역 패딩 조정 (내용을 안쪽으로 밀어넣음) */
+        .char-info-col {
+            width: 100% !important;
+            flex: 1 !important;
+            overflow-y: auto !important;
+            
+            /* ★ 좌우 여백을 28px로 넉넉하게 줘서 슬롯/테두리가 잘리지 않게 함 */
+            padding: 24px 28px 40px 28px !important;
+            
+            background: #1e293b !important;
+            border-top: 1px solid rgba(255,255,255,0.1) !important;
+            
+            word-break: keep-all !important;
+            overflow-wrap: break-word !important;
+            white-space: normal !important;
+        }
+
+        /* 표 내용 자동 줄바꿈 허용 */
+        .burst-row, .equip-row {
+            flex-wrap: wrap !important;
+        }
+        .burst-row span:last-child, .equip-row .value {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+        }
+
+        .op-modal__close {
+            top: 10px !important;
+            right: 10px !important;
+            width: 36px !important;
+            height: 36px !important;
+            background: rgba(0,0,0,0.6) !important;
+            z-index: 100 !important;
+            display: flex; justify-content: center; align-items: center;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; max-width: 1200px; margin: 0 auto; padding: 14px 16px;">
+      <a href="/" style="font-weight:900; font-size: 1.3rem; text-decoration:none;">
+        <i class="fas fa-dragon me-2" style="color: #1976d2;"></i>OuterWiki
+      </a>
+      <span style="opacity:.5; font-weight:500;">|</span>
+      <a href="/game-intro/"></i>게임 소개</a>
+      <a href="/equipments/">장비</a>
+      <a href="/guides/">가이드</a>
+      <a href="/characters/">캐릭터</a>
+      <a href="/strategies/">공략</a>
+    </nav>
+  </header>
+
+  <main class="container" style="padding:24px 16px; max-width: 1200px; margin: 0 auto;">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="text-center py-4 mt-5">
+    <div class="container">
+      <small>비공식 팬메이드 사이트 · 모든 게임 자산/상표는 원작사에 귀속</small>
+    </div>
+  </footer>
+
+  <div class="op-modal" id="globalCharModal" aria-hidden="true">
+    <div class="op-modal__backdrop" data-close="global"></div>
+    <div class="op-modal__panel" role="dialog" aria-modal="true" aria-label="캐릭터 상세">
+      <button class="op-modal__close" type="button" data-close="global">×</button>
+      <div class="modal-body-split">
+        <div class="char-visual-col">
+          <img id="global_CharImage" src="" alt="" class="char-full-img">
+        </div>
+        <div class="char-info-col">
+          <div class="char-header-info">
+            <h2 id="global_CharName" class="modal-char-name"></h2>
+            <div class="char-tags-row">
+              <div id="global_CharMeta" class="meta-row"></div>
+            </div>
+          </div>
+          
+          <div id="global_SkillIcons" class="skill-icons"></div>
+          <hr class="divider">
+          
+          <div id="global_SkillDetailArea" class="skill-detail-card">
+            <div class="skill-title-row">
+              <h3 id="global_SkillName"></h3>
+              <span id="global_SkillSlot" class="skill-slot-badge"></span>
+            </div>
+            <p id="global_SkillDesc" class="skill-desc"></p>
+            <div id="global_EffectList" class="effect-list-box" style="display:none;"></div>
+            <div id="global_EnhWrap" style="display:none; margin-top:15px;">
+              <h4 style="margin:0 0 5px; font-size:14px; color:#81d4fa;">강화 효과</h4>
+              <div id="global_SkillEnh" class="skill-desc" style="color:#b3e5fc;"></div>
+            </div>
+            
+            <div id="global_BurstWrap" class="burst-wrapper" style="display:none;">
+              <div class="burst-header">
+                <span class="burst-label">⚡ BURST SKILL</span>
+                <span class="burst-ap" id="global_BurstAp">AP 0</span>
+              </div>
+              <div class="burst-grid">
+                <div class="burst-row lv1"><span class="badge">Lv.1</span><span id="global_Burst1"></span></div>
+                <div class="burst-row lv2"><span class="badge">Lv.2</span><span id="global_Burst2"></span></div>
+                <div class="burst-row lv3"><span class="badge">Lv.3</span><span id="global_Burst3"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="global_EquipDetailArea" class="skill-detail-card" style="display:none;">
+            <div class="skill-title-row">
+              <h3 id="global_EquipName" style="color:#a5d8ff;"></h3>
+              <span class="skill-slot-badge" style="background:#1e3a8a; color:#bfdbfe;">Exclusive</span>
+            </div>
+            <div class="equip-section"><h4 class="equip-label">메인 효과</h4><p id="global_EquipMain" class="skill-desc"></p></div>
+            <div class="equip-section"><h4 class="equip-label">+0 효과</h4><p id="global_EquipLv0" class="skill-desc"></p></div>
+            <div class="equip-section"><h4 class="equip-label" style="color:#ffd43b;">+10 효과</h4><p id="global_EquipLv10" class="skill-desc" style="color:#fff;"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% block extra_js %}{% endblock %}
+
+  <script>
+  (function() {
+    const modal = document.getElementById('globalCharModal');
+    const els = {
+        name: document.getElementById('global_CharName'),
+        meta: document.getElementById('global_CharMeta'),
+        img: document.getElementById('global_CharImage'),
+        skills: document.getElementById('global_SkillIcons'),
+        sDetail: document.getElementById('global_SkillDetailArea'),
+        sName: document.getElementById('global_SkillName'),
+        sSlot: document.getElementById('global_SkillSlot'),
+        sDesc: document.getElementById('global_SkillDesc'),
+        effList: document.getElementById('global_EffectList'),
+        enhWrap: document.getElementById('global_EnhWrap'),
+        sEnh: document.getElementById('global_SkillEnh'),
+        burstWrap: document.getElementById('global_BurstWrap'),
+        bAp: document.getElementById('global_BurstAp'),
+        b1: document.getElementById('global_Burst1'), b2: document.getElementById('global_Burst2'), b3: document.getElementById('global_Burst3'),
+        eDetail: document.getElementById('global_EquipDetailArea'),
+        eName: document.getElementById('global_EquipName'),
+        eMain: document.getElementById('global_EquipMain'),
+        e0: document.getElementById('global_EquipLv0'), e10: document.getElementById('global_EquipLv10')
+    };
+    let currentData = null;
+
+    function openModal() { modal.classList.add('is-open'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { modal.classList.remove('is-open'); document.body.style.overflow = ''; }
+    
+    modal.addEventListener('click', (e) => { 
+      if (e.target === modal || e.target.dataset.close === 'global') closeModal(); 
+    });
+    window.addEventListener('keydown', (e) => { 
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); 
+    });
+    
+    async function fetchJSON(url) { 
+      const res = await fetch(url); 
+      if (!res.ok) throw new Error('HTTP ' + res.status); 
+      return await res.json(); 
+    }
+    
+    function formatText(text) { 
+      if (!text) return ''; 
+      return text.replace(/(\d+(\.\d+)?%?)/g, '<span class="txt-num">$1</span>')
+                 .replace(/\[(\d+)\]/g, '<span class="txt-num">$1</span>');
+    }
+
+    function renderSkillIcons(skills, burstTrigger, equipment) {
+      els.skills.innerHTML = '';
+      skills.forEach((s) => {
+        const btn = document.createElement('div');
+        btn.className = 'skill-icon-btn'; btn.dataset.type = 'skill'; btn.dataset.slot = s.slot;
+        if (s.icon) btn.innerHTML = `<img src="${s.icon}" alt="${s.name || 'skill'}">`;
+        else { btn.textContent = s.slot; btn.style.color = '#999'; }
+        
+        if (burstTrigger && parseInt(burstTrigger, 10) === s.slot) btn.classList.add('burst-trigger');
+        btn.addEventListener('click', () => showSkillUI(s.slot));
+        els.skills.appendChild(btn);
+      });
+
+      if (equipment && equipment.name) {
+        const sep = document.createElement('div'); sep.className = 'skill-sep'; els.skills.appendChild(sep);
+        const eBtn = document.createElement('div'); eBtn.className = 'skill-icon-btn is-equip'; eBtn.dataset.type = 'equip';
+        if (equipment.icon) eBtn.innerHTML = `<img src="${equipment.icon}" alt="EQ">`;
+        else { eBtn.textContent = 'EQ'; eBtn.style.color = '#a5b4fc'; }
+        eBtn.addEventListener('click', showEquipUI);
+        els.skills.appendChild(eBtn);
+      }
+    }
+
+    function showSkillUI(slot) {
+      if (!currentData) return;
+      els.sDetail.style.display = 'block'; els.eDetail.style.display = 'none';
+      
+      Array.from(els.skills.children).forEach((el) => { 
+        if (el.classList.contains('skill-icon-btn')) { 
+          const isSkill = el.dataset.type === 'skill'; 
+          const sameSlot = parseInt(el.dataset.slot || -1, 10) === slot; 
+          el.classList.toggle('is-active', isSkill && sameSlot); 
+        } else if(el.dataset.type === 'equip') {
+          el.classList.remove('is-active');
+        }
+      });
+
+      const skill = currentData.skills.find((s) => s.slot === slot);
+      if (skill) {
+        els.sName.textContent = skill.name || ''; 
+        els.sSlot.textContent = `Slot ${slot}`; 
+        els.sDesc.innerHTML = formatText(skill.description);
+        
+        els.effList.innerHTML = '';
+        if (skill.effects && skill.effects.length > 0) {
+          els.effList.style.display = 'block';
+          skill.effects.forEach((eff) => {
+            const item = document.createElement('div'); item.className = 'effect-item';
+            const txt = formatText(eff.text);
+            if (eff.icon) item.innerHTML = `<img src="${eff.icon}" class="effect-icon-img" alt=""><span>${txt}</span>`;
+            else item.innerHTML = `<span style="padding-left:4px;">${txt}</span>`;
+            els.effList.appendChild(item);
+          });
+        } else els.effList.style.display = 'none';
+        
+        if (skill.enhance_text) { els.enhWrap.style.display = 'block'; els.sEnh.innerHTML = formatText(skill.enhance_text); } 
+        else els.enhWrap.style.display = 'none';
+        
+        const burst = currentData.burst;
+        if (burst && burst.trigger === slot) {
+          els.burstWrap.style.display = 'block'; els.bAp.textContent = `AP ${burst.ap}`;
+          els.b1.innerHTML = formatText(burst.lv1); els.b2.innerHTML = formatText(burst.lv2); els.b3.innerHTML = formatText(burst.lv3);
+        } else els.burstWrap.style.display = 'none';
+      }
+    }
+
+    function showEquipUI() {
+      if (!currentData || !currentData.equipment) return;
+      els.sDetail.style.display = 'none'; els.eDetail.style.display = 'block';
+      
+      Array.from(els.skills.children).forEach((el) => { 
+        el.classList.toggle('is-active', el.dataset.type === 'equip');
+      });
+
+      const eq = currentData.equipment;
+      els.eName.textContent = eq.name || '전용장비';
+      els.eMain.innerHTML = formatText(eq.main || eq.main_option || '-');
+      els.e0.innerHTML = formatText(eq.lv0 || eq.option_0 || '-');
+      els.e10.innerHTML = formatText(eq.lv10 || eq.option_10 || '-');
+    }
+
+    window.openCharacter = async function(charId) {
+      openModal();
+      try {
+        currentData = await fetchJSON(`/characters/api/${charId}/`);
+        els.name.textContent = currentData.name || '';
+        els.meta.innerHTML = '';
+        
+        if (currentData.attribute) els.meta.innerHTML += `<img src="/static/icon/${currentData.attribute}.webp" class="meta-icon">`;
+        if (currentData.job) els.meta.innerHTML += `<img src="/static/icon/${currentData.job}.webp" class="meta-icon">`;
+        els.meta.innerHTML += `<span class="meta-text">${currentData.chain || ''}</span>`;
+        
+        els.img.src = currentData.image || '';
+        
+        const burstTrigger = currentData.burst ? currentData.burst.trigger : null;
+        renderSkillIcons(currentData.skills || [], burstTrigger, currentData.equipment || null);
+        
+        const firstBtn = els.skills.querySelector('.skill-icon-btn');
+        if (firstBtn) { 
+          if (firstBtn.dataset.type === 'skill') showSkillUI(parseInt(firstBtn.dataset.slot || '1', 10)); 
+          else showEquipUI(); 
+        }
+      } catch (e) { 
+        console.error(e); alert('캐릭터 정보를 불러오는 데 실패했습니다.'); 
+      }
+    };
+
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.js-open-char');
+        if (card && card.dataset.charId) {
+            e.preventDefault();
+            window.openCharacter(card.dataset.charId);
+        }
+    });
+
+  })();
+  </script>
+</body>
+</html>

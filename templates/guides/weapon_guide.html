@@ -1,0 +1,492 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "guides/guide_nav.html" %}
+
+<main class="op-guide-container">
+    <header class="op-guide-header">
+        <div class="op-guide-header__badge">DUNGEON</div>
+        <h1 class="op-guide-header__title"> <span class="text-highlight">정밀 토벌 공략</span></h1>
+        <div class="op-guide-header__meta">
+            <span>⚔️ 보스별 핵심 패턴</span>
+            <span class="divider">|</span>
+        </div>
+    </header>
+
+    <h2 class="section-title">방어구 던전 (우선순위 높음)</h2>
+
+    {% for boss in boss_list %}
+        {% if boss.order <= 5 %}
+        <article class="op-card">
+            <div class="boss-header">
+                <div class="boss-title-row">
+                    <div class="boss-img-circle trigger-modal" onclick="openBossModal('boss-{{ boss.id }}')">
+                        {% if boss.image %}
+                            <img src="{{ boss.image.url }}" alt="{{ boss.name }}">
+                        {% else %}
+                            <div class="no-img">?</div>
+                        {% endif %}
+                        <div class="search-icon">🔍</div>
+                    </div>
+                    <div class="boss-info-text">
+                        <span class="step-badge">1순위 파밍</span>
+                        <h3 class="op-card__title mb-0" style="font-size: 20px;">{{ boss.name }}</h3>
+                    </div>
+                </div>
+                <div class="boss-drops">
+                    <span class="drop-tag element-tag {{ boss.element }}">{{ boss.get_element_display }}</span>
+                </div>
+            </div>
+
+            <div class="op-card__content mt-3">
+                <div class="view-strategy-btn" onclick="openBossModal('boss-{{ boss.id }}')">
+                    <span class="icon">🔒</span>
+                    <span class="text">공략 핵심 정보 확인하기</span>
+                </div>
+
+                <div id="data-boss-{{ boss.id }}" class="hidden-data" style="display:none;">
+                    <div class="data-name">{{ boss.name }}</div>
+                    <div class="data-img">{% if boss.image %}{{ boss.image.url }}{% endif %}</div>
+                    <div class="data-desc-full">{{ boss.description|linebreaksbr }}</div>
+                    <div class="data-skills-list">
+                        {% for skill in boss.skills.all %}
+                        <div class="data-skill-item"
+                             data-name="{{ skill.name }}"
+                             data-desc="{{ skill.description }}"
+                             data-cool="{{ skill.cool_time }}"
+                             data-start="{{ skill.start_cool_time }}"
+                             data-icon="{% if skill.icon %}{{ skill.icon.url }}{% endif %}"
+                             data-tag1="{{ skill.tag_1 }}"
+                             data-tag2="{{ skill.tag_2 }}"
+                             data-tag3="{{ skill.tag_3 }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="recommend-card-section mt-4">
+                    <h4 class="mini-title" style="margin-bottom:12px;">📋 추천 영웅 구성</h4>
+                    <div class="role-detail-list">
+                        <div class="role-section">
+                            <h3 class="role-title-large"><span class="role-badge deal">DEALER</span> 딜러 / 버퍼 / 탱커</h3>
+                            <div class="char-grid mini-grid">
+                                {% for char in boss.recommended_characters.all %}
+                                    {% if char.job != "회복형" %}
+                                    <div class="char-box js-open-char" data-char-id="{{ char.id }}">
+                                        <div class="char-img-wrap">
+                                            {% if char.image %}<img src="{{ char.image.url }}" class="char-img">{% else %}<div class="no-img">?</div>{% endif %}
+                                        </div>
+                                        <div class="char-name">{{ char.name }}</div>
+                                        <div class="char-desc">{{ char.job }}</div>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="role-section">
+                            <h3 class="role-title-large"><span class="role-badge heal">HEALER</span> 생존 담당 (힐러)</h3>
+                            <div class="char-grid mini-grid">
+                                {% for char in boss.recommended_characters.all %}
+                                    {% if char.job == "회복형" %}
+                                    <div class="char-box js-open-char" data-char-id="{{ char.id }}">
+                                        <div class="char-img-wrap">
+                                            {% if char.image %}<img src="{{ char.image.url }}" class="char-img">{% else %}<div class="no-img">?</div>{% endif %}
+                                        </div>
+                                        <div class="char-name">{{ char.name }}</div>
+                                        <div class="char-desc">{{ char.job }}</div>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        {% endif %}
+    {% endfor %}
+
+    <div class="section-divider"></div>
+
+    <h2 class="op-guide-header__title" style="font-size: 24px; margin-top: 40px;"> 무기/장신구 던전</h2>
+    <p class="text-sub" style="text-align:center; margin-bottom: 20px;">난이도가 높습니다. 스펙업 후 도전하세요.</p>
+
+    {% for boss in boss_list %}
+        {% if boss.order >= 6 %}
+        <article class="op-card">
+            <div class="boss-header">
+                <div class="boss-title-row">
+                    <div class="boss-img-circle trigger-modal" onclick="openBossModal('boss-{{ boss.id }}')">
+                        {% if boss.image %}
+                            <img src="{{ boss.image.url }}" alt="{{ boss.name }}">
+                        {% else %}
+                            <div class="no-img">?</div>
+                        {% endif %}
+                        <div class="search-icon">🔍</div>
+                    </div>
+                    <div class="boss-info-text">
+                        <h3 class="op-card__title mb-0" style="font-size: 20px;">{{ boss.name }}</h3>
+                    </div>
+                </div>
+                <div class="boss-drops">
+                    <span class="drop-tag element-tag {{ boss.element }}">{{ boss.get_element_display }}</span>
+                </div>
+            </div>
+
+            <div class="op-card__content mt-3">
+                <div class="view-strategy-btn" onclick="openBossModal('boss-{{ boss.id }}')">
+                    <span class="icon">🔒</span>
+                    <span class="text">공략 핵심 정보 확인하기</span>
+                </div>
+
+                <div id="data-boss-{{ boss.id }}" class="hidden-data" style="display:none;">
+                    <div class="data-name">{{ boss.name }}</div>
+                    <div class="data-img">{% if boss.image %}{{ boss.image.url }}{% endif %}</div>
+                    <div class="data-desc-full">{{ boss.description|linebreaksbr }}</div>
+                    <div class="data-skills-list">
+                        {% for skill in boss.skills.all %}
+                        <div class="data-skill-item"
+                             data-name="{{ skill.name }}"
+                             data-desc="{{ skill.description }}"
+                             data-cool="{{ skill.cool_time }}"
+                             data-start="{{ skill.start_cool_time }}"
+                             data-icon="{% if skill.icon %}{{ skill.icon.url }}{% endif %}"
+                             data-tag1="{{ skill.tag_1 }}"
+                             data-tag2="{{ skill.tag_2 }}"
+                             data-tag3="{{ skill.tag_3 }}">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="recommend-card-section mt-4">
+                    <h4 class="mini-title" style="margin-bottom:12px;">📋 추천 영웅 구성</h4>
+                    <div class="role-detail-list">
+                        <div class="role-section">
+                            <h3 class="role-title-large"><span class="role-badge deal">DEALER</span> 딜러 / 버퍼 / 탱커</h3>
+                            <div class="char-grid mini-grid">
+                                {% for char in boss.recommended_characters.all %}
+                                    {% if char.job != "회복형" %}
+                                    <div class="char-box js-open-char" data-char-id="{{ char.id }}">
+                                        <div class="char-img-wrap">{% if char.image %}<img src="{{ char.image.url }}" class="char-img">{% else %}<div class="no-img">?</div>{% endif %}</div>
+                                        <div class="char-name">{{ char.name }}</div>
+                                        <div class="char-desc">{{ char.job }}</div>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="role-section">
+                            <h3 class="role-title-large"><span class="role-badge heal">HEALER</span> 생존 담당 (힐러)</h3>
+                            <div class="char-grid mini-grid">
+                                {% for char in boss.recommended_characters.all %}
+                                    {% if char.job == "회복형" %}
+                                    <div class="char-box js-open-char" data-char-id="{{ char.id }}">
+                                        <div class="char-img-wrap">{% if char.image %}<img src="{{ char.image.url }}" class="char-img">{% else %}<div class="no-img">?</div>{% endif %}</div>
+                                        <div class="char-name">{{ char.name }}</div>
+                                        <div class="char-desc">{{ char.job }}</div>
+                                    </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        {% endif %}
+    {% endfor %}
+</main>
+
+<div id="bossModal" class="op-modal" aria-hidden="true">
+    <div class="op-modal__backdrop" data-close="boss"></div>
+    <div class="op-modal__panel" role="dialog" aria-modal="true">
+        <button class="op-modal__close" type="button" data-close="boss">×</button>
+        
+        <div class="modal-body-split">
+            <div class="char-visual-col" style="background:#0f131a;">
+                <div class="boss-img-display">
+                    <img id="mBossImg" src="" alt="Boss">
+                </div>
+            </div>
+
+            <div class="char-info-col">
+                <div class="char-header-info">
+                    <h2 id="mBossName" class="modal-char-name">보스 이름</h2>
+                    <div class="char-tags-row">
+                        <span class="boss-grade-badge">BOSS</span>
+                    </div>
+                </div>
+
+                <div class="strategy-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 class="strategy-title" style="margin:0;">💡 공략 핵심</h3>
+                        <button id="btnHideStrategy" type="button" onclick="hideBossStrategy()" style="display:none; background:none; border:none; color:#777; font-size:12px; cursor:pointer;">접기 ▲</button>
+                    </div>
+
+                    <div id="mBossDescMask" class="strategy-mask" onclick="showBossStrategy()">
+                        <span class="mask-icon">🔒</span>
+                        <span class="mask-text">공략 핵심 내용 보기 (클릭)</span>
+                    </div>
+
+                    <div id="mBossDesc" class="strategy-desc" style="display: none;"></div>
+                </div>
+
+                <hr class="divider" style="border:none; border-top:1px solid rgba(255,255,255,0.1); margin:20px 0;">
+
+                <div class="boss-skill-header">
+                    <span class="accent-bar"></span>  보유 스킬 정보
+                </div>
+                <div id="mBossSkillList" class="boss-skill-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ... (기존 스타일 유지) ... */
+    
+    :root {
+        --bg-body: #0f1115;
+        --bg-card: #1e293b;
+        --accent-color: #00e5ff;
+        --text-main: #f1f5f9;
+        --text-sub: #94a3b8;
+    }
+    body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Pretendard', sans-serif; line-height: 1.6; margin: 0; }
+    
+    /* 상단 메뉴바 */
+    .op-guide-nav { background: rgba(15, 17, 21, 0.95); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .op-guide-nav__inner { max-width: 960px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; overflow-x: auto; }
+    .op-guide-nav__label { font-weight: 800; color: #00e5ff; margin-right: 16px; white-space: nowrap; font-size: 14px; letter-spacing: 0.05em; }
+    .op-guide-nav__links { display: flex; gap: 8px; }
+    .op-guide-nav__links a { color: #94a3b8; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+    .op-guide-nav__links a:hover, .op-guide-nav__links a.is-active { color: #fff; background-color: rgba(255, 255, 255, 0.1); }
+    .op-guide-nav__links a.is-active { color: #00e5ff; border: 1px solid rgba(0, 229, 255, 0.2); }
+
+    /* 레이아웃 & 컨테이너 */
+    .op-guide-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .op-guide-header { text-align: center; margin-bottom: 50px; }
+    .op-guide-header__title { font-size: 32px; margin: 0 0 16px; font-weight: 900; line-height: 1.3; }
+    .text-highlight { color: transparent; background: linear-gradient(to right, #00e5ff, #0099ff); -webkit-background-clip: text; }
+    .op-guide-header__badge { display: inline-block; background: var(--accent-color); color: #000; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
+    .op-guide-header__meta { font-size: 14px; color: var(--text-sub); display: flex; justify-content: center; gap: 10px; }
+
+    .op-card { background: #1e293b; border-radius: 16px; padding: 24px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 24px; }
+    .section-title { font-size: 18px; color: #fff; margin: 40px 0 20px; font-weight: 800; border-left: 4px solid #00e5ff; padding-left: 12px; }
+    .section-divider { border-top: 1px dashed rgba(255,255,255,0.1); margin: 40px 0; }
+    
+    .boss-header { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px; }
+    .boss-title-row { display: flex; align-items: center; gap: 16px; flex-grow: 1; }
+    .boss-img-circle { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid #00e5ff; flex-shrink: 0; background: #000; position: relative; }
+    .boss-img-circle img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .boss-img-circle.trigger-modal { cursor: pointer; }
+    .boss-img-circle.trigger-modal:hover img { transform: scale(1.1); filter: brightness(0.7); }
+    .boss-img-circle .no-img { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#555; font-weight:bold; }
+    .search-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 20px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 2; }
+    .boss-img-circle.trigger-modal:hover .search-icon { opacity: 1; }
+
+    .step-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #00e5ff; background: rgba(0, 229, 255, 0.1); padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; }
+    
+    .view-strategy-btn {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px dashed #334155;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .view-strategy-btn:hover { background: rgba(0, 229, 255, 0.05); border-color: #00e5ff; }
+    .view-strategy-btn .icon { font-size: 16px; }
+    .view-strategy-btn .text { color: #94a3b8; font-size: 14px; font-weight: 700; }
+    .view-strategy-btn:hover .text { color: #00e5ff; }
+
+    .drop-tag { font-size: 11px; padding: 2px 8px; border-radius: 12px; color: #fff; font-weight: bold; background: #333; }
+    .drop-tag.FIRE { background: #ff6b6b; color: #000; }
+    .drop-tag.WATER { background: #00e5ff; color: #000; }
+    .drop-tag.EARTH { background: #2ecc71; color: #000; }
+
+    .recommend-card-section { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; }
+    .role-detail-list { display: flex; flex-direction: column; gap: 24px; }
+    .role-section { display: flex; flex-direction: column; gap: 10px; }
+    .role-title-large { display: flex; align-items: center; gap: 12px; font-size: 16px; color: #fff; margin: 0; }
+    .role-badge { font-size: 12px; padding: 4px 8px; border-radius: 4px; font-weight: 700; display: inline-block; color: #000; }
+    .role-badge.deal { background: #ff6b6b; }
+    .role-badge.heal { background: #2ecc71; }
+    
+    .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+    .char-box { background: rgba(255, 255, 255, 0.05); border-radius: 12px; padding: 15px; text-align: center; border: 1px solid transparent; transition: transform 0.2s, background 0.2s; cursor: pointer; }
+    .char-box:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.1); border-color: #00e5ff; }
+    .char-img-wrap { width: 60px; height: 60px; margin: 0 auto 10px; border-radius: 50%; overflow: hidden; background-color: #000; border: 2px solid rgba(255,255,255,0.1); }
+    .char-img { width: 100%; height: 100%; object-fit: cover; }
+    .char-name { font-weight: 700; color: #fff; margin-bottom: 4px; font-size: 13px; }
+    .char-desc { font-size: 11px; color: #94a3b8; }
+    .no-img { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #777; }
+
+    /* ✅ 보스 모달 전용 스타일 */
+    .boss-img-display { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .boss-img-display img { max-width: 90%; max-height: 90%; object-fit: contain; filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.3)); }
+    .boss-grade-badge { background: #ff6b6b; color: #000; font-weight: 800; font-size: 12px; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+    
+    .strategy-box { background: #1a1e26; border-radius: 12px; padding: 20px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 10px; }
+    .strategy-title { font-size: 16px; color: #ffd700; margin: 0 0 10px; font-weight: 700; }
+    .strategy-desc { font-size: 14px; color: #e2e8f0; line-height: 1.7; white-space: pre-line; word-break: keep-all; animation: fadeIn 0.3s ease-in-out; }
+
+    .strategy-mask { background: rgba(0, 0, 0, 0.3); border: 1px dashed rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 30px; text-align: center; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .strategy-mask:hover { background: rgba(0, 229, 255, 0.05); border-color: #00e5ff; }
+    .mask-icon { font-size: 24px; }
+    .mask-text { color: #94a3b8; font-weight: 700; font-size: 14px; }
+    .strategy-mask:hover .mask-text { color: #00e5ff; }
+
+    .boss-skill-header { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 16px; display: flex; align-items: center; } 
+    .accent-bar { width: 4px; height: 20px; background: #00e5ff; display: inline-block; margin-right: 12px; border-radius: 2px; }
+    
+    /* ★ 핵심 수정: PC에서는 스크롤 해제, 편하게 전체 확장 */
+    .boss-skill-list { 
+        display: flex; flex-direction: column; gap: 12px; 
+        overflow-y: visible; /* 스크롤 없음 */
+        height: auto;
+    }
+    
+    .boss-skill-card { display: flex; align-items: flex-start; gap: 16px; background: #171b21; border: 1px solid #2a303b; border-radius: 10px; padding: 16px; transition: 0.2s; }
+    .boss-skill-card:hover { border-color: #3b4250; background: #1b2028; }
+    
+    .bs-icon { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: #000; border: 1px solid #333; }
+    .bs-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .bs-icon span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #555; font-weight: bold; font-size: 20px; }
+
+    .bs-content { flex-grow: 1; }
+    .bs-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .bs-name { font-size: 16px; font-weight: 700; color: #00e5ff; } 
+    .bs-badges { display: flex; gap: 6px; }
+    .bs-badge { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #2a303b; color: #94a3b8; border: 1px solid #3f4652; }
+    .bs-badge.start-cool { color: #ff6b6b; border-color: rgba(255,107,107,0.3); background: rgba(255,107,107,0.1); }
+    .bs-desc { font-size: 13px; color: #cbd5e0; line-height: 1.5; white-space: pre-line; margin: 0; }
+    .bs-tags { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .bs-tag { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(0,229,255,0.1); color: #00e5ff; border: 1px solid rgba(0,229,255,0.2); }
+
+    @media (max-width: 768px) {
+        .char-grid { grid-template-columns: repeat(2, 1fr); }
+
+        /* ★ 모바일: 보스 이미지 높이 대폭 축소 (160px) */
+        .op-modal__panel .char-visual-col {
+            height: 160px !important; 
+            min-height: 160px !important;
+            padding: 10px !important;
+            flex: none;
+        }
+        /* 이미지 크기 자동 조절 */
+        .boss-img-display img {
+            max-height: 100% !important;
+            width: auto !important;
+        }
+        /* 스킬 리스트 하단 여백 추가 */
+        .boss-skill-list {
+            padding-bottom: 20px;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function openBossModal(bossIdStr) {
+        const dataDiv = document.getElementById('data-' + bossIdStr);
+        if (!dataDiv) return;
+
+        const name = dataDiv.querySelector('.data-name').textContent;
+        const img = dataDiv.querySelector('.data-img').textContent.trim();
+        const desc = dataDiv.querySelector('.data-desc-full').innerHTML;
+        
+        document.getElementById('mBossName').textContent = name;
+        document.getElementById('mBossDesc').innerHTML = desc || "공략 정보가 없습니다.";
+        
+        document.getElementById('mBossDesc').style.display = 'none';       
+        document.getElementById('mBossDescMask').style.display = 'flex';   
+        document.getElementById('btnHideStrategy').style.display = 'none'; 
+
+        const imgElem = document.getElementById('mBossImg');
+        if(img) {
+            imgElem.src = img;
+            imgElem.parentElement.style.display = 'flex';
+        } else {
+            imgElem.parentElement.style.display = 'none';
+        }
+
+        const listContainer = document.getElementById('mBossSkillList');
+        listContainer.innerHTML = "";
+        
+        const skillItems = dataDiv.querySelectorAll('.data-skill-item');
+        if(skillItems.length === 0) {
+            listContainer.innerHTML = '<p style="color:#777; text-align:center; padding:20px;">스킬 정보가 없습니다.</p>';
+        }
+
+        skillItems.forEach(item => {
+            const sName = item.dataset.name;
+            const sDesc = item.dataset.desc;
+            const sCool = item.dataset.cool;
+            const sStart = item.dataset.start;
+            const sIcon = item.dataset.icon;
+            const t1 = item.dataset.tag1;
+            const t2 = item.dataset.tag2;
+            const t3 = item.dataset.tag3;
+
+            const card = document.createElement('div');
+            card.className = 'boss-skill-card';
+            
+            let iconHtml = sIcon ? `<img src="${sIcon}">` : `<span></span>`;
+            let badgesHtml = '';
+            if(sCool && sCool !== '-') badgesHtml += `<span class="bs-badge">⌛ ${sCool}</span>`;
+            if(sStart && sStart !== '0') badgesHtml += `<span class="bs-badge start-cool">시작 쿨타임 ${sStart}턴</span>`;
+
+            let tagsHtml = '';
+            if(t1) tagsHtml += `<span class="bs-tag">${t1}</span>`;
+            if(t2) tagsHtml += `<span class="bs-tag">${t2}</span>`;
+            if(t3) tagsHtml += `<span class="bs-tag">${t3}</span>`;
+            if(tagsHtml) tagsHtml = `<div class="bs-tags">${tagsHtml}</div>`;
+
+            card.innerHTML = `
+                <div class="bs-icon">${iconHtml}</div>
+                <div class="bs-content">
+                    <div class="bs-head">
+                        <div class="bs-name">${sName}</div>
+                        <div class="bs-badges">${badgesHtml}</div>
+                    </div>
+                    <p class="bs-desc">${sDesc}</p>
+                    ${tagsHtml}
+                </div>
+            `;
+            listContainer.appendChild(card);
+        });
+
+        document.getElementById('bossModal').classList.add('is-open');
+        document.body.style.overflow = "hidden";
+    }
+
+    function showBossStrategy() {
+        document.getElementById('mBossDescMask').style.display = 'none';   
+        document.getElementById('mBossDesc').style.display = 'block';      
+        document.getElementById('btnHideStrategy').style.display = 'block'; 
+    }
+
+    function hideBossStrategy() {
+        document.getElementById('mBossDescMask').style.display = 'flex';
+        document.getElementById('mBossDesc').style.display = 'none';
+        document.getElementById('btnHideStrategy').style.display = 'none';
+    }
+
+    function closeBossModal() {
+        document.getElementById('bossModal').classList.remove('is-open');
+        document.body.style.overflow = "";
+    }
+
+    document.getElementById('bossModal').addEventListener("click", (e) => {
+        if (e.target && e.target.dataset && e.target.dataset.close === 'boss') closeBossModal();
+    });
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeBossModal();
+    });
+</script>
+{% endblock %}

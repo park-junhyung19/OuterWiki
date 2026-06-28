@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "guides/guide_nav.html" %}
+
+
+<main class="op-guide-container">
+    <header class="op-guide-header">
+        <div class="op-guide-header__badge">GUIDE HUB</div>
+        <h1 class="op-guide-header__title"> <span class="text-highlight">아우터 지식 라이브러리</span></h1>
+        <p class="op-guide-header__subtitle">승리를 위한 핵심 지침서를 확인하세요</p>
+    </header>
+
+    <div class="library-grid">
+        <a href="{% url 'guides_index' %}" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #3b82f6;">
+                <div class="lib-book__icon">🔰</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">입문 / 리세 가이드</h3>
+                    <p class="lib-book__desc">최적의 출발을 위한 티어표와 리세 루트 안내</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'guides_party' %}" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #ef4444;">
+                <div class="lib-book__icon">⚔️</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">파티 구성 및 전투</h3>
+                    <p class="lib-book__desc">속성별 시너지와 전투 시스템 핵심 분석</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'guides_social' %}" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #06b6d4;">
+                <div class="lib-book__icon">🛡️</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">친구 및 길드 활용</h3>
+                    <p class="lib-book__desc">서포터 대여 및 길드 콘텐츠 활용 가이드</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'guides_progression' %}" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #f43f5e;">
+                <div class="lib-book__icon">🗺️</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">성장 진행 로드맵</h3>
+                    <p class="lib-book__desc">초반부터 종결까지 구간별 성장 전략 제시</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'guides_weapon' %}" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #10b981;">
+                <div class="lib-book__icon">🧪</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">성장 던전 공략</h3>
+                    <p class="lib-book__desc">정밀 토벌 보스 패턴 및 장비 파밍법</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'guides_base' %}" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #8b5cf6;">
+                <div class="lib-book__icon">🏠</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">내실 및 아지트 관리</h3>
+                    <p class="lib-book__desc">반물질 생산 최적화 및 시설 강화 공략</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'strategy_list' %}?category=gear" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #f59e0b;">
+                <div class="lib-book__icon">💎</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">장비 및 유틸 세팅</h3>
+                    <p class="lib-book__desc">캐릭터별 추천 옵션과 탈리스만 세팅 데이터</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{% url 'strategy_list' %}?category=cash" class="lib-book">
+            <div class="lib-book__inner" style="border-left-color: #fbbf24;">
+                <div class="lib-book__icon">💳</div>
+                <div class="lib-book__content">
+                    <h3 class="lib-book__title">합리적 과금 가이드</h3>
+                    <p class="lib-book__desc">패키지 효율 분석 및 경제적인 과금 경로</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</main>
+
+<style>
+    :root { 
+        --book-bg: #1e293b; 
+        --accent-blue: #00e5ff; 
+        --text-main: #f1f5f9;
+        --text-sub: #94a3b8;
+    }
+    body { background-color: #0f1115; color: var(--text-main); font-family: 'Pretendard', sans-serif; margin: 0; }
+
+    /* --- [핵심 수정] 내비게이션 바: 로고 옆으로 메뉴를 바짝 붙임 --- */
+    .op-guide-nav {
+        background: rgba(15, 17, 21, 0.85);
+        border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(15px);
+        padding: 6px 0;
+    }
+
+    .op-guide-nav__inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; /* 좌측 정렬로 변경하여 로고와 가깝게 배치 */
+    }
+
+    .op-guide-nav__brand {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .nav-icon { font-size: 14px; }
+    .op-guide-nav__label { font-weight: 800; color: #00e5ff; font-size: 13px; letter-spacing: 0.05em; }
+
+    /* [수정] 로고와의 간격을 30px로 고정하고 내부 간격 축소 */
+    .op-guide-nav__links {
+        display: flex;
+        gap: 2px;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 2px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-left: 30px; /* 로고와 메뉴 사이의 간격 */
+        width: fit-content;
+    }
+
+    .nav-item {
+        color: #94a3b8;
+        text-decoration: none;
+        padding: 5px 12px;
+        border-radius: 4px;
+        font-size: 12.5px;
+        font-weight: 700;
+        transition: 0.2s;
+        white-space: nowrap;
+    }
+
+    .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .nav-item.is-active { color: #fff; background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.2); }
+
+    /* --- 메인 레이아웃 및 카드 --- */
+    .op-guide-container { max-width: 1240px; margin: 40px auto; padding: 0 20px; }
+    .op-guide-header { text-align: center; margin-bottom: 40px; }
+    .op-guide-header__badge { display: inline-block; background: var(--accent-blue); color: #000; font-weight: 800; font-size: 11px; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px; }
+    .op-guide-header__title { font-size: 32px; font-weight: 900; color: #fff; }
+    .text-highlight { background: linear-gradient(135deg, #00e5ff, #7000ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .op-guide-header__subtitle { color: #94a3b8; font-size: 15px; margin-top: 8px; }
+
+    .library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .lib-book { text-decoration: none; display: block; }
+    .lib-book__inner {
+        position: relative; background: var(--book-bg); border-radius: 8px; padding: 18px; min-height: 110px; 
+        display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;      
+        gap: 8px; border-left: 5px solid #334155; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.2s;
+    }
+
+    .lib-book:hover .lib-book__inner { transform: translateY(-3px); background: #27354d; border-left-width: 8px; box-shadow: 0 6px 15px rgba(0,0,0,0.3); }
+    .lib-book__icon { font-size: 28px; transition: 0.2s; }
+    .lib-book__title { font-size: 17px; font-weight: 800; color: #fff; margin: 0; }
+    .lib-book__desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.4; margin: 0; word-break: keep-all; }
+
+    @media (max-width: 768px) {
+        .op-guide-nav__inner { flex-direction: column; gap: 8px; align-items: flex-start; }
+        .op-guide-nav__links { margin-left: 0; width: 100%; overflow-x: auto; white-space: nowrap; justify-content: flex-start; }
+        .library-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "guides/guide_nav.html" %}
+
+<main class="op-guide-container">
+    <header class="op-guide-header">
+        <div class="op-guide-header__badge">COMMUNITY</div>
+        <h1 class="op-guide-header__title"> <span class="text-highlight">친구 & 길드 활용법</span></h1>
+        <div class="op-guide-header__meta">
+            <span>🤝 강력한 서포터 대여</span>
+            <span class="divider">|</span>
+            <span>🏰 길드 버프와 상점</span>
+        </div>
+    </header>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">01</span> 친구(서포터) 시스템</h2>
+        <div class="op-card__content">
+            <p>
+                아우터플레인에서 친구는 <strong>강한 캐릭터를 빌리는 개념</strong>입니다.<br>
+                <strong>'지원'</strong> 시스템을 통해 친구의 대표 캐릭터를 내 전투에 데려갈 수 있습니다.
+            </p>
+
+            <div class="benefit-box mt-4">
+                <div class="benefit-icon">🚀</div>
+                <div class="benefit-info">
+                    <h3>스토리 하이패스</h3>
+                    <p>내 덱이 약해도, 친구의 <strong>강한 딜러</strong> 하나로 클리어를 도움 받을 수 있습니다.</p>
+                </div>
+            </div>
+
+            <div class="benefit-box">
+                <div class="benefit-icon">❤️</div>
+                <div class="benefit-info">
+                    <h3>우정 포인트 </h3>
+                    <p>친구와 매일 주고 받을 수 있습니다.  상점에서 <strong>행동력(스태미나)</strong>로 교환하세요.</p>
+                </div>
+            </div>
+
+            <div class="op-tip-box mt-3">
+                <strong>💡 팁: 친구 구하는 법</strong>
+                게임 내 [친구 찾기] 탭에서 최근 접속한 고레벨 유저에게 신청을 보내세요.
+		<br>아카라이브 친구 탭을 보고 보내도 좋습니다. </br> 
+                우정 포인트 수급 때문에 최대한 빨리 추천드립니다. 
+            </div>
+        </div>
+    </article>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">02</span> 길드 가입</h2>
+        <div class="op-card__content">
+            <p>
+                길드는 선택이 아닌 <strong>필수</strong>입니다. 가입만 해도 출석 보상과 컨텐츠 보상을 얻을 수 있습니다.
+                <br>가능하면 활발한 길드를 찾으세요. </br>
+            </p>
+
+            <h3 class="sub-title mt-4">💎 길드 가입 3대 혜택</h3>
+            <div class="grid-3-col">
+                <div class="info-card">
+                    <div class="card-badge buff">BUFF</div>
+                    <h4>상시 버프</h4>
+                    <p>골드 획득량 증가<br>경험치 획득량 증가</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-badge shop">SHOP</div>
+                    <h4>전용 상점</h4>
+                    <p>스킬북, 진화석 등<br>추가적인 재화 구매</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-badge raid">RAID</div>
+                    <h4>길드 연합전</h4>
+                    <p>보스 처치 보상<br>부가적인 성장 재료</p>
+                </div>
+            </div>
+
+            <div class="step-checklist-box mt-4">
+                <ul class="check-list">
+                    <li><strong>출석 체크:</strong> 매일 길드 버튼 한 번만 누르면 출석 보상 획득</li>
+                    <li><strong>길드 상품:</strong> 길드 경비 구역 클리어 후 추가 재화 구매</li>
+                    <li><strong>길드 연합전:</strong> 점수 달성 및 기간동안 매일 추가 보상 획득</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">03</span> 길드 연합전 (레이드)</h2>
+        <div class="op-card__content">
+            <p>
+                길드원들과 협력하여 보스를 처치하는 콘텐츠입니다.<br>
+                참여만 해도 보상을 주므로 스펙이 낮아도 시도해보세요.
+            </p>
+                   </div>
+    </article>
+
+</main>
+
+<style>
+    /* --- 기본 변수 (base.html과 동일) --- */
+    :root {
+        --bg-body: #0f1115; --bg-card: #1e293b; --accent-color: #00e5ff;
+        --text-main: #f1f5f9; --text-sub: #94a3b8; --border-color: rgba(255, 255, 255, 0.1);
+    }
+    body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Pretendard', sans-serif; line-height: 1.6; margin: 0; }
+
+    /* 네비게이션 */
+    .op-guide-nav { background: rgba(15, 17, 21, 0.95); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .op-guide-nav__inner { max-width: 960px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; overflow-x: auto; }
+    .op-guide-nav__label { font-weight: 800; color: var(--accent-color); margin-right: 16px; white-space: nowrap; font-size: 14px; letter-spacing: 0.05em; }
+    .op-guide-nav__links { display: flex; gap: 8px; }
+    .op-guide-nav__links a { color: var(--text-sub); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+    .op-guide-nav__links a:hover, .op-guide-nav__links a.is-active { color: #fff; background-color: rgba(255, 255, 255, 0.1); }
+    .op-guide-nav__links a.is-active { color: var(--accent-color); border: 1px solid rgba(0, 229, 255, 0.2); }
+
+    /* 레이아웃 */
+    .op-guide-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .op-guide-header { text-align: center; margin-bottom: 50px; }
+    .op-guide-header__badge { display: inline-block; background: var(--accent-color); color: #000; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
+    .op-guide-header__title { font-size: 32px; margin: 0 0 16px; font-weight: 900; line-height: 1.3; }
+    .text-highlight { color: transparent; background: linear-gradient(to right, #00e5ff, #0099ff); -webkit-background-clip: text; }
+    .op-guide-header__meta { font-size: 14px; color: var(--text-sub); display: flex; justify-content: center; gap: 10px; }
+    .divider { color: var(--border-color); }
+
+    /* 카드 스타일 */
+    .op-card { background: var(--bg-card); border-radius: 16px; padding: 30px; margin-bottom: 24px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    .op-card__title { font-size: 20px; font-weight: 700; margin: 0 0 20px; display: flex; align-items: center; color: #fff; }
+    .op-card__title .num { color: var(--accent-color); font-size: 14px; font-weight: 900; margin-right: 10px; background: rgba(0, 229, 255, 0.1); padding: 2px 6px; border-radius: 4px; }
+    
+    .mt-3 { margin-top: 16px; }
+    .mt-4 { margin-top: 24px; }
+    .sub-title { font-size: 16px; color: #fff; font-weight: 700; border-left: 3px solid var(--accent-color); padding-left: 10px; margin-bottom: 16px; }
+
+    /* --- Benefit Box (친구 혜택) --- */
+    .benefit-box { display: flex; align-items: flex-start; gap: 16px; background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.05); }
+    .benefit-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 229, 255, 0.1); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .benefit-info h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #fff; }
+    .benefit-info p { margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+
+    /* --- Grid Cards (길드 혜택) --- */
+    .grid-3-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .info-card { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; text-align: center; }
+    .info-card h4 { margin: 10px 0 6px; font-size: 14px; font-weight: 700; color: #fff; }
+    .info-card p { font-size: 12px; color: #aaa; margin: 0; line-height: 1.4; }
+    
+    .card-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; color: #000; }
+    .card-badge.buff { background: #ff9f43; }
+    .card-badge.shop { background: #1dd1a1; }
+    .card-badge.raid { background: #ff6b6b; }
+
+    /* --- Common Elements --- */
+    .op-tip-box { background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 12px; font-size: 13px; color: #94a3b8; border-left: 3px solid #ffd700; }
+    .op-tip-box strong { color: #ffd700; display: block; margin-bottom: 4px; }
+
+    .step-checklist-box { background: rgba(0,0,0,0.2); border-radius: 8px; padding: 16px; border: 1px dashed var(--border-color); }
+    .check-list { list-style: none; padding: 0; margin: 0; font-size: 14px; color: #cbd5e0; }
+    .check-list li { padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
+    .check-list li:last-child { border-bottom: none; }
+    .check-list li::before { content: "✔"; color: var(--accent-color); margin-right: 8px; font-weight: bold; }
+    .check-list strong { color: #fff; margin-right: 4px; }
+
+    .action-row { text-align: right; }
+    .action-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 8px; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; transition: .2s; }
+    .action-btn:hover { background: rgba(0, 229, 255, 0.1); border-color: var(--accent-color); color: var(--accent-color); }
+
+    @media (max-width: 600px) {
+        .grid-3-col { grid-template-columns: 1fr; }
+        .benefit-box { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+</style>
+
+{% endblock %}

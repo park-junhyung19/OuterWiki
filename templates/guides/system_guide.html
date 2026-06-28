@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "guides/guide_nav.html" %}
+
+
+<main class="op-guide-container">
+    <header class="op-guide-header">
+        <div class="op-guide-header__badge">CONTENTS</div>
+        <h1 class="op-guide-header__title"> <span class="text-highlight">시스템 가이드</span></h1>
+        <div class="op-guide-header__meta">
+            <span>콘텐츠별 상세 공략</span>
+            <span class="divider">|</span>
+            <span>파밍과 육성의 핵심</span>
+        </div>
+    </header>
+
+    <div class="system-menu-grid">
+        <a href="{% url 'guides_base' %}" class="system-card base">
+            <div class="card-content">
+                <div class="card-icon">🏰</div>
+                <h2 class="card-title">기지 건설 & 관리</h2>
+                <p class="card-desc">반물질 생산 최적화와<br>시설 강화 우선순위</p>
+                <span class="card-link">공략 보기 →</span>
+            </div>
+        </a>
+
+        <a href="{% url 'guides_weapon' %}" class="system-card suppression">
+            <div class="card-content">
+                <div class="card-icon">💀</div>
+                <h2 class="card-title">정밀 토벌 (장비)</h2>
+                <p class="card-desc">키메라(속도) 공략 및<br>추천 장비 세팅</p>
+                <span class="card-link">공략 보기 →</span>
+            </div>
+        </a>
+
+        <a href="{% url 'strategy_list' %}" class="system-card strategy">
+            <div class="card-content">
+                <div class="card-icon">📑</div>
+                <h2 class="card-title">전술 아카이브</h2>
+                <p class="card-desc">모든 유저가 공유하는<br>검증된 데이터와 공략</p>
+                <span class="card-link">목록 보기 →</span>
+            </div>
+        </a>
+    </div>
+</main>
+
+<style>
+    /* --- 기본 설정 --- */
+    :root {
+        --bg-body: #0f1115; --bg-card: #1e293b; --accent-color: #00e5ff;
+        --text-main: #f1f5f9; --text-sub: #94a3b8; --border-color: rgba(255, 255, 255, 0.1);
+    }
+    body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Pretendard', sans-serif; margin: 0; }
+
+    /* 네비게이션 & 레이아웃 */
+    .op-guide-nav { background: rgba(15, 17, 21, 0.95); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .op-guide-nav__inner { max-width: 960px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; overflow-x: auto; }
+    .op-guide-nav__label { font-weight: 800; color: var(--accent-color); margin-right: 16px; white-space: nowrap; font-size: 14px; letter-spacing: 0.05em; }
+    .op-guide-nav__links { display: flex; gap: 8px; }
+    .op-guide-nav__links a { color: var(--text-sub); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+    .op-guide-nav__links a:hover, .op-guide-nav__links a.is-active { color: #fff; background-color: rgba(255, 255, 255, 0.1); }
+    .op-guide-nav__links a.is-active { color: var(--accent-color); border: 1px solid rgba(0, 229, 255, 0.2); }
+
+    .op-guide-container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    .op-guide-header { text-align: center; margin-bottom: 50px; }
+    .op-guide-header__badge { display: inline-block; background: var(--accent-color); color: #000; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
+    .op-guide-header__title { font-size: 32px; margin: 0 0 16px; font-weight: 900; line-height: 1.3; }
+    .text-highlight { color: transparent; background: linear-gradient(to right, #00e5ff, #0099ff); -webkit-background-clip: text; }
+    .op-guide-header__meta { font-size: 14px; color: var(--text-sub); display: flex; justify-content: center; gap: 10px; }
+    .divider { color: var(--border-color); }
+
+    /* --- System Menu Grid --- */
+    .system-menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    /* PC에서 카드가 3개일 때 3열로 정렬 (내실을 위한 보강) */
+    @media (min-width: 900px) {
+        .system-menu-grid { grid-template-columns: repeat(3, 1fr); }
+        .op-guide-container { max-width: 1100px; }
+    }
+
+    .system-card {
+        display: block; position: relative; overflow: hidden;
+        background: var(--bg-card); border-radius: 16px; 
+        border: 1px solid var(--border-color); text-decoration: none;
+        transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .system-card:hover { 
+        transform: translateY(-5px); 
+        border-color: var(--accent-color);
+        box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+    }
+    
+    .card-content { padding: 30px; text-align: center; }
+    .card-icon { font-size: 48px; margin-bottom: 16px; display: block; transition: transform 0.3s; }
+    .card-title { font-size: 20px; font-weight: 700; color: #fff; margin: 0 0 8px; }
+    .card-desc { font-size: 14px; color: var(--text-sub); margin: 0 0 20px; line-height: 1.5; }
+    
+    .card-link { 
+        display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent-color);
+        border: 1px solid rgba(0, 229, 255, 0.3); padding: 6px 12px; border-radius: 20px;
+        transition: 0.2s;
+    }
+    .system-card:hover .card-link { background: var(--accent-color); color: #000; }
+
+    /* 개별 카드 호버 애니메이션 */
+    .system-card.base:hover .card-icon { transform: scale(1.1); }
+    .system-card.suppression:hover .card-icon { transform: rotate(10deg) scale(1.1); }
+    .system-card.strategy:hover .card-icon { transform: translateY(-5px) scale(1.1); }
+
+    @media (max-width: 650px) {
+        .system-menu-grid { grid-template-columns: 1fr; } 
+    }
+</style>
+
+{% endblock %}

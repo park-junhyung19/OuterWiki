@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width: 800px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+    <div style="color: #1976d2; font-weight: 700; margin-bottom: 10px;">{{ strategy.get_category_display }}</div>
+    <h1 style="font-weight: 900; margin-bottom: 20px;">{{ strategy.title }}</h1>
+    <div style="color: #868e96; font-size: 14px; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px;">
+        작성일: {{ strategy.created_at|date:"Y.m.d H:i" }} | 조회수: {{ strategy.views }}
+    </div>
+    <div class="content" style="line-height: 1.8; font-size: 16px; white-space: pre-wrap;">
+        {{ strategy.content }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,150 @@
+/* === Character list minimal layout === */
+.character-page {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* 필터 박스 */
+.character-filter {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.character-filter h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.filter-group {
+  margin-bottom: 14px;
+}
+
+.filter-group h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 칩 목록 */
+.filter-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-group li {
+  margin: 0;
+}
+
+/* 칩 스타일 (a 태그) */
+.filter-group a {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1;
+  color: #111;
+  background: #fff;
+}
+
+.filter-group a:hover {
+  border-color: #aaa;
+}
+
+/* 선택됨 */
+.filter-group a.active {
+  border-color: #111;
+  font-weight: 700;
+}
+
+/* 리스트 그리드 */
+.character-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* 카드 */
+.character-card {
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fff;
+}
+
+.character-thumb {
+  height: 120px;
+  border: 1px dashed #ccc;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+.character-name {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.character-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+  color: #333;
+}
+
+.character-meta li {
+  margin: 2px 0;
+}
+
+/* 반응형 */
+@media (max-width: 1100px) {
+  .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+  .character-page {
+    grid-template-columns: 1fr;
+  }
+  .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .character-grid { grid-template-columns: 1fr; }
+}
+/* 장비 카드: 설명 3칸 */
+.equip-desc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.equip-desc-box {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 12px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

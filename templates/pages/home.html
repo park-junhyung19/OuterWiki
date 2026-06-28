@@ -1,0 +1,480 @@
+{% extends "base.html" %}
+{% load static %}{% block title %}OuterPedia - 메인{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ===== Global Background ===== */
+    body {
+        background: url('/static/img/home-bg.jpg') no-repeat center top !important;
+        background-size: cover !important;
+        background-color: #0f1115 !important;
+        margin: 0;
+        font-family: 'Pretendard', -apple-system, sans-serif;
+        color: #ffffff;
+    }
+
+    .page-shell {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 10px 16px 60px;
+    }
+
+    /* ===== HERO BANNER ===== */
+    .hero-banner {
+        text-align: center;
+        padding: 50px 20px;
+        position: relative;
+        border: 2px solid #00e5ff;
+        border-radius: 16px;
+        background: rgba(0, 229, 255, 0.02);
+        box-shadow: 0 0 25px rgba(0, 229, 255, 0.15), inset 0 0 10px rgba(0, 229, 255, 0.05);
+        max-width: 900px;
+        margin: 0 auto 30px;
+    }
+    
+    .logo-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .main-logo-img {
+        max-width: 400px; 
+        width: 70%;       
+        height: auto;
+        mix-blend-mode: screen; 
+        display: block;
+        margin: 0 auto 10px;
+    }
+
+    .hero-title {
+        font-size: 56px; font-weight: 900; font-style: italic; margin: 0;
+        color: #ffffff; text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .hero-desc {
+        margin-top: 16px; display: inline-block; padding: 6px 14px;
+        border-radius: 20px; background: #00e5ff; color: #0f172a;
+        font-size: 13px; font-weight: 800;
+        box-shadow: 0 0 10px rgba(0, 229, 255, 0.4); border: none;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .hero-search-wrap { margin: 20px auto 10px; max-width: 900px; position: relative; z-index: 100; }
+    .search-box {
+        display: flex; align-items: center; background: rgba(30, 41, 59, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50px;
+        padding: 14px 24px; transition: 0.3s; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        max-width: 500px; margin: 0 auto;
+    }
+    .search-box:focus-within { border-color: #00e5ff; box-shadow: 0 0 20px rgba(0, 229, 255, 0.4); background: rgba(15, 23, 42, 1); }
+    .search-icon { margin-right: 12px; opacity: 0.8; font-size: 20px; }
+    .search-input { flex-grow: 1; background: transparent; border: none; color: #fff; font-size: 16px; outline: none; font-weight: 500; }
+    .search-input::placeholder { color: rgba(255, 255, 255, 0.5); }
+    
+    .search-dropdown {
+        position: absolute; top: 65px; left: 50%; transform: translateX(-50%);
+        width: 500px; margin-top: 10px; background: #1e293b;
+        border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.9); max-height: 300px; overflow-y: auto;
+        display: none; text-align: left; overflow-x: hidden; z-index: 200;
+    }
+    .search-dropdown.active { display: block; animation: fadeIn 0.2s; }
+    .s-item { display: flex; align-items: center; padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; text-decoration: none; color: #fff; transition: 0.1s; }
+    .s-item:hover { background: rgba(0, 229, 255, 0.15); }
+    .s-item:last-child { border-bottom: none; }
+    .s-img { width: 44px; height: 44px; border-radius: 50%; margin-right: 14px; background: #000; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); }
+    .s-info { display: flex; flex-direction: column; }
+    .s-name { font-size: 15px; font-weight: 700; color: #fff; }
+    .s-meta { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .s-match { color: #00e5ff; }
+
+    /* ===== RANKING & CARDS ===== */
+    .pop-rank-container { margin-top: 40px; text-align: center; animation: fadeIn 0.6s ease-out; }
+    .pop-label {
+        display: inline-block; font-size: 16px; font-weight: 800; color: #fff;
+        background: linear-gradient(90deg, rgba(0,0,0,0), rgba(255, 255, 255, 0.1), rgba(0,0,0,0));
+        padding: 10px 40px; margin-bottom: 60px; letter-spacing: 2px;
+        text-shadow: 0 2px 10px rgba(0,229,255,0.6);
+        border-top: 1px solid rgba(255,255,255,0.15); border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .pop-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0 10px; }
+    .pop-card {
+        position: relative; background: #1e293b; border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 16px; padding: 16px; cursor: pointer;
+        transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+        display: flex; flex-direction: column; align-items: center; overflow: hidden;
+    }
+    .pop-card:hover { transform: translateY(-8px) scale(1.02); background: #2a3445; border-color: rgba(0, 229, 255, 0.6); box-shadow: 0 15px 30px rgba(0,0,0,0.6); z-index: 10; }
+    .rank-badge {
+        position: absolute; top: 0; left: 0; background: #334155; color: #fff;
+        font-size: 14px; font-weight: 900; padding: 6px 14px; border-bottom-right-radius: 14px;
+        z-index: 2; box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+    .pop-img-wrap { width: 100%; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; margin-bottom: 12px; background: #0f1115; border: 2px solid rgba(255,255,255,0.08); }
+    .pop-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .pop-card:hover .pop-img { transform: scale(1.15); }
+    .pop-info { text-align: center; width: 100%; }
+    .pop-name { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pop-card.rank-1 { border: 2px solid #fbbf24; background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(30, 41, 59, 1)); box-shadow: 0 0 20px rgba(251, 191, 36, 0.2); }
+    .pop-card.rank-1 .rank-badge { background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; font-size: 18px; padding: 8px 18px; }
+    .pop-card.rank-1 .pop-name { color: #fbbf24; font-size: 18px; }
+    .pop-card.rank-2 { border: 2px solid #94a3b8; }
+    .pop-card.rank-2 .rank-badge { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #000; }
+    .pop-card.rank-3 { border: 2px solid #b45309; }
+    .pop-card.rank-3 .rank-badge { background: linear-gradient(135deg, #d97706, #78350f); color: #fff; }
+
+    /* ===== CONTENT GRIDS ===== */
+    .dual-column-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 60px; }
+    .media-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; height: 100%; }
+    .section-bar.no-border { border-bottom: none; padding: 18px 24px 8px; }
+    .section-bar-title { color: #ffffff; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .more-link { font-size: 11px; color: #94a3b8; text-decoration: none; transition: .2s; }
+    .more-link:hover { color: #fff; }
+    .empty-msg { padding: 30px; text-align: center; color: #64748b; font-size: 13px; }
+
+    /* Lists */
+    .notice-list, .video-list { padding: 10px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .notice-item, .video-item { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 10px; text-decoration: none; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); transition: all 0.2s; }
+    .notice-item:hover, .video-item:hover { background: rgba(255,255,255,0.06); transform: translateX(4px); border-color: rgba(255,255,255,0.15); }
+    .notice-thumb-box, .video-thumb { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; flex-shrink: 0; background: #0f1115; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; }
+    .no-thumb-icon { font-size: 24px; }
+    .notice-content, .video-info { flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+    .notice-title { font-size: 14px; color: #e2e8f0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+    .notice-item:hover .notice-title { color: #fff; }
+    .notice-date-text { font-size: 12px; color: #64748b; font-family: monospace; font-weight: 600; flex-shrink: 0; margin-left: 10px; }
+    .notice-thumb-box img, .video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .video-thumb { width: 120px; height: 68px; position: relative; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: #000; }
+    .video-thumb img { opacity: 0.8; transition: .2s; }
+    .video-item:hover .video-thumb img { opacity: 1; }
+    .video-item:hover .video-title-text { color: #00e5ff; text-decoration: underline; }
+    .video-item:hover .play-icon { background: rgba(0, 229, 255, 0.8); transform: translate(-50%, -50%) scale(1.1); }
+    .video-title-text { font-size: 14px; color: #e2e8f0; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 6px; }
+    .video-date { font-size: 11px; color: #64748b; font-family: monospace; }
+    .n-badge { font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: 800; display: inline-block; letter-spacing: 0.5px; text-transform: uppercase; }
+    .n-badge.notice { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
+    .n-badge.update { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .n-badge.event { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .n-badge.devnote { background: rgba(139, 92, 246, 0.2); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .n-badge.issue { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+    /* ===== CONTENT SECTION & PICKUPS ===== */
+    .content-section { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; margin-top: 20px; overflow: hidden; }
+    .section-bar { padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .pickup-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 15px; }
+    .pickup-card { border-radius: 6px; overflow: hidden; position: relative; border: 1px solid rgba(255,255,255,0.1); text-decoration: none; background: #000; display: block; cursor: pointer; }
+    .pickup-img-wrapper { aspect-ratio: 3/4; position: relative; }
+    .pickup-img { width: 100%; height: 100%; object-fit: cover; }
+    .pickup-type-badge { position: absolute; top: 5px; left: 5px; padding: 2px 6px; border-radius: 3px; font-size: 9px; font-weight: 800; color: #ffffff; z-index: 2; }
+    .pickup-dday-badge { position:absolute; top:5px; right:5px; padding:2px 6px; border-radius:3px; font-size:9px; font-weight:900; color:#fff; background: rgba(239, 68, 68, 0.95); z-index:2; }
+    .pickup-name-tag { position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.7); color: #ffffff; text-align: center; padding: 5px 0; font-weight: 700; font-size: 11px; }
+    .no-pickup-msg { grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px dashed rgba(255,255,255,0.2); display: none; }
+
+    /* ===== HIGHLIGHT BANNER ===== */
+    .hero-highlight {
+        position: relative;
+        background: radial-gradient(circle at 70% 50%, rgba(37, 99, 235, 0.25), rgba(2, 6, 23, 0.95)), linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 16px; margin-top: 60px; padding: 40px; display: flex; align-items: center; justify-content: space-between; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 50px -10px rgba(0,0,0,0.6);
+    }
+    .hero-highlight::before { content: ""; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 70%); z-index: 0; filter: blur(40px); }
+    .highlight-content { position: relative; z-index: 2; max-width: 55%; }
+    .highlight-badge { display: inline-block; padding: 6px 12px; background: rgba(37, 99, 235, 0.2); border: 1px solid rgba(96, 165, 250, 0.4); color: #60a5fa; font-size: 11px; font-weight: 800; border-radius: 20px; margin-bottom: 15px; backdrop-filter: blur(4px); box-shadow: 0 0 15px rgba(37, 99, 235, 0.3); }
+    .highlight-title { margin: 0 0 15px; line-height: 1.1; }
+    .title-sub { font-size: 16px; color: #ffffff !important; font-weight: 700; display: block; margin-bottom: 5px; opacity: 0.8; }
+    .title-main { font-size: 36px; font-weight: 900; color: #ffffff !important; filter: drop-shadow(0 2px 10px rgba(96, 165, 250, 0.3)); }
+    .highlight-desc { color: #ffffff !important; font-size: 15px; line-height: 1.6; margin-bottom: 25px; opacity: 0.95; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+    .highlight-stats { display: flex; gap: 12px; margin-bottom: 30px; }
+    .stat-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 10px 16px; border-radius: 8px; text-align: center; backdrop-filter: blur(5px); transition: 0.2s; }
+    .stat-label { display: block; font-size: 10px; color: #ffffff !important; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .stat-value { display: block; font-size: 16px; font-weight: 800; color: #fff !important; }
+    .highlight-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: linear-gradient(to right, #2563eb, #1d4ed8); color: white !important; border-radius: 8px; font-weight: 800; text-decoration: none; font-size: 14px; transition: 0.3s; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
+    .highlight-visual { width: 40%; height: 280px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0px); } }
+    .highlight-img { max-height: 140%; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.7)); animation: float 4s ease-in-out infinite; }
+
+    /* Floating Coupon Button Style */
+    .float-coupon-btn {
+        position: fixed; top: 180px; bottom: auto; left: 50%; margin-left: 520px; z-index: 9999;
+        display: flex; align-items: center; gap: 8px;
+        background: rgba(15, 23, 42, 0.95); border: 2px solid #00e5ff; color: #00e5ff;
+        padding: 12px 20px; border-radius: 50px; text-decoration: none;
+        font-weight: 800; font-size: 14px; box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        transition: all 0.3s ease; animation: floatMsg 3s ease-in-out infinite;
+    }
+    .float-coupon-btn:hover { background: #00e5ff; color: #0f172a; transform: translateY(-5px) scale(1.05); box-shadow: 0 0 40px rgba(0, 229, 255, 0.8); }
+    @keyframes floatMsg { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+
+    /* Media Queries */
+    @media (max-width: 1300px) {
+        .float-coupon-btn { left: auto; right: 20px; margin-left: 0; top: auto; bottom: 30px; }
+    }
+    @media (max-width: 768px) {
+        .pop-grid, .pickup-grid { grid-template-columns: repeat(3, 1fr); }
+        .coupon-grid, .dual-column-grid { grid-template-columns: 1fr; }
+        .hero-highlight { flex-direction: column; text-align: center; padding: 30px 20px; overflow: visible; }
+        .highlight-content { max-width: 100%; margin-bottom: 40px; }
+        .highlight-stats { justify-content: center; }
+        .highlight-visual { width: 100%; height: 220px; }
+        .highlight-img { max-height: 120%; }
+        .hero-search-wrap { padding: 0 10px; }
+        .search-dropdown { width: 90%; }
+        .float-coupon-btn { top: auto; bottom: 80px; right: 20px; padding: 10px 16px; font-size: 13px; }
+        .float-coupon-btn .text { display: none; }
+        .float-coupon-btn::after { content: "쿠폰"; margin-left: 4px; font-weight: 800; }
+    }
+    @media (max-width: 500px) { .pop-grid, .pickup-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <header class="hero-banner">
+        <div class="logo-wrapper">
+            <img src="{% static 'img/outerwiki-profile.png' %}" alt="OuterWiki" class="main-logo-img">
+        </div>
+        <div class="hero-desc">아우터플레인 위키</div>
+    </header>
+
+    <div class="hero-search-wrap">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="캐릭터 검색..." autocomplete="off">
+        </div>
+        <div id="searchResults" class="search-dropdown"></div>
+    </div>
+
+    <div class="pop-rank-container">
+        <span class="pop-label">🔥 TODAY'S HOT TOP 10</span>
+        <div class="pop-grid">
+            {% if top_searched %}
+                {% for char in top_searched %}
+                <div class="pop-card rank-{{ forloop.counter }} js-open-char" data-char-id="{{ char.id }}">
+                    <div class="rank-badge">{{ forloop.counter }}</div>
+                    <div class="pop-img-wrap">
+                        {% if char.image %}<img src="{{ char.image.url }}" alt="{{ char.name }}" class="pop-img">{% else %}<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#555;font-size:20px;">?</div>{% endif %}
+                    </div>
+                    <div class="pop-info">
+                        <div class="pop-name">{{ char.name }}</div>
+                        <div style="display:flex; justify-content:center; gap:6px; margin-top:4px; align-items:center;">
+                            <img src="/static/icon/{{ char.attribute }}.webp" style="width:24px;">
+                            <img src="/static/icon/{{ char.job }}.webp" style="width:24px;">
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                {% for i in "1234567890" %}
+                <div class="pop-card" style="opacity: 0.4; cursor: default;"><div class="rank-badge" style="background:#333;color:#777;">{{ forloop.counter }}</div><div class="pop-img-wrap"></div><div class="pop-info"><div class="pop-name" style="color:#777;">—</div></div></div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        {% if not top_searched %}
+        <p style="font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 15px;">* 아직 오늘의 데이터가 부족합니다. 검색하여 순위를 만들어보세요!</p>
+        {% endif %}
+    </div>
+
+    <div class="dual-column-grid">
+        <section class="content-section media-card">
+            <div class="section-bar no-border"><div class="section-bar-title">📢 공지사항</div><a href="https://annoucements.outerplane.vagames.co.kr/category/annoucements-kr/" target="_blank" class="more-link">더보기 →</a></div>
+            <div class="notice-list">
+                {% for update in updates %}
+                <a href="{{ update.link|default:'#' }}" class="notice-item" target="_blank">
+                    <div class="notice-thumb-box">{% if update.thumbnail %}<img src="{{ update.thumbnail.url }}" alt="thumb">{% else %}<div class="no-thumb-icon">📄</div>{% endif %}</div>
+                    <div class="notice-content">
+                        <div class="notice-badges"><span class="n-badge {{ update.category|lower }}">{{ update.get_category_display }}</span></div>
+                        <div class="notice-title">{{ update.title }}</div>
+                    </div>
+                    <span class="notice-date-text">{{ update.date|date:"Y.m.d" }}</span>
+                </a>
+                {% empty %}<div class="empty-msg">공지사항이 없습니다.</div>{% endfor %}
+            </div>
+        </section>
+        <section class="content-section media-card">
+            <div class="section-bar no-border"><div class="section-bar-title">🎬 공식 영상</div><a href="https://www.youtube.com/@OUTERPLANE_OFFICIAL" target="_blank" class="more-link">더보기 →</a></div>
+            <div class="video-list">
+                {% for video in recent_videos %}
+                <a href="https://www.youtube.com/watch?v={{ video.video_id }}" target="_blank" class="video-item">
+                    <div class="video-thumb">
+                        {% if video.thumbnail %}<img src="{{ video.thumbnail.url }}" alt="{{ video.title }}">{% else %}<img src="https://img.youtube.com/vi/{{ video.video_id }}/hqdefault.jpg" alt="thumbnail">{% endif %}
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info"><div class="video-title-text">{{ video.title }}</div><div class="video-date">{{ video.created_at|date:"Y.m.d" }}</div></div>
+                </a>
+                {% empty %}<div class="empty-msg">영상이 없습니다.</div>{% endfor %}
+            </div>
+        </section>
+    </div>
+
+    {% if highlight %}
+    <section class="hero-highlight">
+        <div class="highlight-content">
+            <div class="highlight-badge">✨ PICK UP REVIEW</div>
+            <h2 class="highlight-title"><span class="title-sub">{{ highlight.title_prefix }}</span><span class="title-main">{{ highlight.character.name }}</span></h2>
+            <p class="highlight-desc">{{ highlight.description|linebreaksbr }}</p>
+            <div class="highlight-stats">
+                <div class="stat-box"><span class="stat-label">PVE TIER</span><span class="stat-value" style="color:#fbbf24;">{{ highlight.pve_rank }}</span></div>
+                <div class="stat-box"><span class="stat-label">PVP TIER</span><span class="stat-value" style="color:#f87171;">{{ highlight.pvp_rank }}</span></div>
+                <div class="stat-box"><span class="stat-label">BEST EQUIP</span><span class="stat-value">{{ highlight.recommend_equip }}</span></div>
+            </div>
+            <a href="#" class="highlight-btn js-open-char" data-char-id="{{ highlight.character.id }}">상세 보기 →</a>
+        </div>
+        <div class="highlight-visual">
+            {% if highlight.character.name == '아메' %}<img src="/static/icon/ame.png" alt="" class="highlight-img">{% elif highlight.character.image %}<img src="{{ highlight.character.image.url }}" alt="{{ highlight.character.name }}" class="highlight-img">{% else %}<div class="highlight-img-placeholder" style="border-radius:12px;width:100%;height:100%;">No Image</div>{% endif %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="content-section">
+        <div class="section-bar"><div class="section-bar-title">🎯 진행중인 픽업 (캐릭터 PV)</div><a href="/banners/" style="color:rgba(255,255,255,0.5);font-size:11px;text-decoration:none;"></a></div>
+        <div class="pickup-grid" id="pickupGrid">
+            {% for pickup in pickups|slice:":5" %}
+            <a href="{{ pickup.obj.link_url|default:'#' }}" target="_blank" class="pickup-card" data-days-left="{{ pickup.days_left|default_if_none:'' }}">
+                <div class="pickup-type-badge" style="background:{% if pickup.obj.pickup_type == 'PERMANENT' %}#64748b{% elif pickup.obj.pickup_type == 'SEASONAL' %}#2563eb{% elif pickup.obj.pickup_type == 'DEMIURGE' %}#dc2626{% else %}#7c3aed{% endif %};">{{ pickup.obj.get_pickup_type_display }}</div>
+                {% if pickup.days_left is not None %}<div class="pickup-dday-badge">{% if pickup.days_left == 0 %}오늘까지{% elif pickup.days_left < 0 %}종료{% else %}D-{{ pickup.days_left }}{% endif %}</div>{% endif %}
+                <div class="pickup-img-wrapper">{% if pickup.obj.image %}<img src="{{ pickup.obj.image.url }}" class="pickup-img" alt="{{ pickup.obj.name }}">{% endif %}</div>
+                <div class="pickup-name-tag">{{ pickup.obj.name }}</div>
+            </a>
+            {% endfor %}
+            <div id="noPickupMsg" class="no-pickup-msg"><div style="font-size: 40px; margin-bottom: 15px;">🎮</div><h3 style="margin: 0; color: #ccc;">다음 업데이트를 기다려주세요!</h3><p style="margin-top: 8px; color: #777; font-size: 14px;">현재 진행중인 픽업이 없습니다.<br>새로운 영웅이 곧 찾아옵니다.</p></div>
+        </div>
+    </section>
+
+    <section class="content-section" style="margin-top: 20px;">
+        <div class="section-bar">
+            <div class="section-bar-title">📚 추천 공략</div>
+        </div>
+        <div class="notice-list">
+            {% if strategies %}
+                {% for strat in strategies %}
+                <a href="{{ strat.url }}" class="strat-item" target="_blank">
+                    <div class="strat-rank">0{{ forloop.counter }}</div>
+                    <div class="strat-content">
+                        <span class="strat-title">{{ strat.title }}</span>
+                        <div class="strat-meta">
+                            <span style="color:#94a3b8;">{{ strat.author }}</span>
+                        </div>
+                    </div>
+                    <div class="strat-arrow">→</div>
+                </a>
+                {% endfor %}
+            {% else %}
+                <div class="empty-msg">등록된 공략이 없습니다.</div>
+            {% endif %}
+        </div>
+    </section>
+    
+    <style>
+        .strat-item { display: flex; align-items: center; padding: 16px 20px; background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; text-decoration: none; transition: all 0.2s ease; margin-bottom: 10px; }
+        .strat-item:hover { background: rgba(30, 41, 59, 0.8); border-color: rgba(0, 229, 255, 0.5); transform: translateX(5px); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+        .strat-rank { font-size: 24px; font-weight: 900; color: rgba(255, 255, 255, 0.1); margin-right: 20px; font-style: italic; transition: 0.2s; width: 35px; }
+        .strat-item:hover .strat-rank { color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.6); }
+        .strat-content { flex-grow: 1; display: flex; flex-direction: column; }
+        .strat-title { font-size: 15px; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+        .strat-item:hover .strat-title { color: #fff; }
+        .strat-meta { font-size: 12px; }
+        .strat-arrow { color: #64748b; font-weight: 700; font-size: 18px; transition: 0.2s; }
+        .strat-item:hover .strat-arrow { color: #00e5ff; transform: translateX(3px); }
+    </style>
+
+    <footer style="margin-top: 60px; padding: 40px 0; border-top: 1px solid rgba(0, 229, 255, 0.1); text-align: center; color: rgba(0, 229, 255, 0.5); font-size: 13px; background: transparent;">
+        <div style="font-weight: 700; color: #00e5ff; margin-bottom: 8px; text-shadow: 0 0 10px rgba(0, 229, 255, 0.2);">OuterWiki</div>
+        <p style="margin: 0; line-height: 1.6;">비공식 팬메이드 사이트입니다.<br>모든 게임 리소스의 저작권은 VA게임즈에 있습니다.</p>
+        <div style="margin-top: 15px;">
+            <a href="#" style="margin: 0 10px; color: rgba(0, 229, 255, 0.7); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='rgba(0, 229, 255, 0.7)'">이용약관</a> | 
+            <a href="#" style="margin: 0 10px; color: rgba(0, 229, 255, 0.7); text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='rgba(0, 229, 255, 0.7)'">개인정보처리방침</a>
+        </div>
+    </footer>
+</div> 
+
+<a href="https://redeem.curma.cc/ko/outerplane" target="_blank" class="float-coupon-btn">
+    <span class="icon">🎁</span>
+    <span class="text">쿠폰 입력 바로가기</span>
+</a>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.pickup-card');
+    const noMsg = document.getElementById('noPickupMsg');
+    let visibleCount = 0;
+    cards.forEach(card => {
+        const daysLeftAttr = card.getAttribute('data-days-left');
+        if (daysLeftAttr !== '' && daysLeftAttr !== 'None') {
+            const days = parseInt(daysLeftAttr);
+            if (!isNaN(days) && days < 0) { card.style.display = 'none'; } else { visibleCount++; }
+        } else { visibleCount++; }
+    });
+    if (visibleCount === 0 && noMsg) { noMsg.style.display = 'block'; }
+});
+
+const ALL_CHARACTERS = [
+    {% for c in all_characters %}
+    {
+        id: "{{ c.id }}",
+        name: "{{ c.name }}",
+        img: "{% if c.image %}/media/{{ c.image }}{% endif %}", 
+        meta: "{{ c.attribute }} / {{ c.job }}"
+    },
+    {% endfor %}
+];
+
+function handleCharClick(e, charId) {
+    if(e) e.preventDefault();
+    fetch(`/api/click/${charId}/`, { method: 'POST' }).catch(err => console.log(err));
+    if(window.openCharacter) {
+        window.openCharacter(charId);
+    }
+    const sBox = document.getElementById('searchResults');
+    if(sBox) sBox.classList.remove('active');
+}
+
+const sInput = document.getElementById('searchInput');
+const sBox = document.getElementById('searchResults');
+
+if(sInput) {
+    sInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim();
+        if (query.length < 1) {
+            sBox.classList.remove('active');
+            return;
+        }
+        const results = ALL_CHARACTERS.filter(char => 
+            char.name.toLowerCase().includes(query.toLowerCase())
+        );
+        renderSearch(results, query);
+    });
+}
+
+function renderSearch(data, query) {
+    sBox.innerHTML = '';
+    if (data.length === 0) {
+        sBox.innerHTML = '<div style="padding:15px; text-align:center; color:#777; font-size:13px;">검색 결과가 없습니다.</div>';
+    } else {
+        data.forEach(char => {
+            const regex = new RegExp(`(${query})`, 'gi');
+            const highlighted = char.name.replace(regex, '<span class="s-match">$1</span>');
+            const item = document.createElement('a');
+            item.className = 's-item';
+            item.href = '#'; 
+            item.onclick = (e) => handleCharClick(e, char.id);
+            item.innerHTML = `
+                <img src="${char.img || '/static/img/no-img.png'}" class="s-img">
+                <div class="s-info">
+                    <span class="s-name">${highlighted}</span>
+                    <span class="s-meta">${char.meta}</span>
+                </div>
+            `;
+            sBox.appendChild(item);
+        });
+    }
+    sBox.classList.add('active');
+}
+
+document.addEventListener('click', (e) => {
+    if (sInput && !sInput.contains(e.target) && sBox && !sBox.contains(e.target)) {
+        sBox.classList.remove('active');
+    }
+});
+</script>
+{% endblock %}

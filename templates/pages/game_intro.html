@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% block title %}OuterWiki - 게임소개{% endblock %}
+
+{% block content %}
+
+<main class="op-intro-container">
+    
+    <header class="op-guide-header">
+        <h1 class="op-guide-header__title">
+            <span class="text-highlight">GAME Introduce</span>
+        </h1>
+        <div class="op-guide-header__meta">
+            <span>OuterWiki - 메르샤 가이드</span>
+            <span class="divider">|</span>
+        </div>
+
+        <nav class="op-tabs">
+            <button type="button" class="op-tab is-active" data-tab="game">게임소개</button>
+            <button type="button" class="op-tab" data-tab="character">캐릭터</button>
+            <button type="button" class="op-tab" data-tab="world">세계관</button>
+        </nav>
+    </header>
+
+    <section class="op-showcase-section">
+        <div class="op-showcase__frame">
+            <button class="op-nav op-nav--prev" type="button" id="opPrev">‹</button>
+            <button class="op-nav op-nav--next" type="button" id="opNext">›</button>
+
+            <div class="op-slider">
+                <div class="op-track" id="opTrack"></div>
+            </div>
+        </div>
+        <div class="op-dots" id="opDots"></div>
+    </section>
+</main>
+
+<style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    /* 공통 색상 변수 */
+    :root {
+        --accent-blue: #00e5ff;
+        --text-main: #f1f5f9;
+        --text-sub: #94a3b8;
+    }
+
+    body { 
+        font-family: 'Pretendard', sans-serif !important; 
+        background-color: #0f1115 !important; 
+        margin: 0; 
+        color: var(--text-main) !important;
+    }
+
+    .op-intro-container { 
+        display: flex; 
+        flex-direction: column; 
+        width: 100%; 
+        max-width: 1100px; 
+        margin: 0 auto; 
+        padding-bottom: 80px; 
+    }
+
+    /* ✅ [수정됨] 헤더 스타일 (장비 도감과 통일) */
+    .op-guide-header {
+        text-align: center;
+        margin-bottom: 50px;
+        margin-top: 20px;
+        border: 2px solid var(--accent-blue);
+        border-radius: 16px;
+        padding: 40px 20px 30px; /* 탭 공간 확보를 위해 하단 패딩 조정 */
+        background: rgba(0, 229, 255, 0.02);
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+        position: relative;
+    }
+
+    .op-guide-header__badge {
+        display: inline-block;
+        background: var(--accent-blue);
+        color: #000;
+        font-weight: 800;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 12px;
+    }
+
+    .op-guide-header__title {
+        font-size: 42px; /* 폰트 사이즈 키움 */
+        font-weight: 900;
+        margin: 10px 0 16px;
+        line-height: 1.2;
+        color: #fff;
+    }
+
+    /* 형광 그라데이션 효과 */
+    .text-highlight {
+        background: linear-gradient(135deg, #00e5ff, #7000ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .op-guide-header__meta {
+        font-size: 15px;
+        color: var(--text-sub);
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 30px; /* 탭과의 간격 */
+    }
+
+    .divider { color: rgba(255, 255, 255, 0.1); }
+    
+    /* ✅ [수정됨] 탭 버튼 스타일 (다크 모드 적용) */
+    .op-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    
+    .op-tab { 
+        background: rgba(255, 255, 255, 0.05); 
+        border: 1px solid rgba(255, 255, 255, 0.1); 
+        color: #94a3b8; 
+        padding: 12px 28px; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        font-weight: 700; 
+        font-size: 15px;
+        transition: all 0.2s;
+    }
+    
+    .op-tab:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .op-tab.is-active { 
+        background: rgba(0, 229, 255, 0.1); 
+        color: #fff; 
+        border-color: #00e5ff;
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+    }
+
+    /* 쇼케이스 슬라이더 (기존 유지) */
+    .op-showcase-section { width: 100%; max-width: 1080px; margin: 0 auto; }
+    .op-showcase__frame { position: relative; border-radius: 16px; overflow: hidden; background: #1e293b; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+    .op-track { display: flex; transition: transform .35s ease-out; }
+    .op-slide { min-width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: #000; position: relative; }
+    
+    .op-slide__img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); transition: filter 0.3s; }
+    .op-slide:hover .op-slide__img { filter: brightness(0.9); }
+
+    .video-container { width: 100%; height: 100%; border: none; }
+    .video-placeholder { position: absolute; inset: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,0.1); }
+    
+    .play-icon { width: 80px; height: 80px; background: rgba(0, 229, 255, 0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; font-size: 32px; margin-bottom: 12px; box-shadow: 0 0 30px rgba(0, 229, 255, 0.6); }
+    .play-text { color: #fff; font-weight: 800; font-size: 18px; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+
+    .op-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(0, 0, 0, 0.5); color: #fff; cursor: pointer; z-index: 5; font-size: 24px; border: none; }
+    .op-nav--prev { left: 15px; }
+    .op-nav--next { right: 15px; }
+    .op-dots { display: flex; justify-content: center; gap: 10px; padding-top: 20px; }
+    .op-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); cursor: pointer; background: transparent; }
+    .op-dot.is-active { background: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 8px #00e5ff; }
+</style>
+
+<script>
+    (function () {
+        const getThumb = (id) => `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+
+        const DATA = {
+            game: [
+                { type: "image", src: "/static/img/gameintroduce1.jpg", alt: "소개 1" },
+                { type: "image", src: "/static/img/gameintroduce2.jpg", alt: "소개 2" },
+                { type: "image", src: "/static/img/gameintroduce3.jpg", alt: "소개 3" },
+                { type: "image", src: "/static/img/gameintroduce4.jpg", alt: "소개 4" },
+                { type: "image", src: "/static/img/gameintroduce5.jpg", alt: "소개 5" },
+                { type: "image", src: "/static/img/gameintroduce6.jpg", alt: "소개 6" },
+                { type: "embed_video", id: "l97gJwPR0w4", thumb: getThumb("l97gJwPR0w4"), text: "공식 트레일러" }
+            ],
+            character: [
+                { type: "embed_video", id: "TK4wUgOdvDU", thumb: getThumb("TK4wUgOdvDU"), text: "삼장법사 아메" },
+                { type: "embed_video", id: "p_OZcjIKOWE", thumb: getThumb("p_OZcjIKOWE"), text: "그노시스 비엘라" },
+                { type: "embed_video", id: "_H_ibd5j5UY", thumb: getThumb("_H_ibd5j5UY"), text: "청운의 꿈 엠버" },
+                { type: "embed_video", id: "PEwinyS2afc", thumb: getThumb("PEwinyS2afc"), text: "데미우르고스 루나" },
+                { type: "embed_video", id: "GoprYFcJKR4", thumb: getThumb("GoprYFcJKR4"), text: "성야의 축복 다이안" }
+            ],
+            world: [
+                { type: "image", src: "/static/img/whiteflacon.png", alt: "화이트팔콘" },
+                { type: "image", src: "/static/img/outercity.png", alt: "아우터시티" },
+                { type: "image", src: "/static/img/nightwatch.png", alt: "나이트워치" }
+            ]
+        };
+
+        const track = document.getElementById("opTrack");
+        const dotsWrap = document.getElementById("opDots");
+        let currentTab = "game";
+        let index = 0;
+
+        window.loadPlayer = function (el, videoId) {
+            el.parentElement.innerHTML = `
+                <iframe class="video-container"
+                        src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1"
+                        frameborder="0"
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                </iframe>`;
+        };
+
+        function renderSlides() {
+            const slides = DATA[currentTab] || [];
+            track.innerHTML = slides.map(s => {
+                if (s.type === "embed_video") {
+                    return `
+                    <article class="op-slide">
+                        <img class="op-slide__img" src="${s.thumb}" alt="${s.text} 썸네일">
+                        <div class="video-placeholder" onclick="loadPlayer(this, '${s.id}')">
+                            <div class="play-icon">▶</div>
+                            <span class="play-text">${s.text} 재생</span>
+                        </div>
+                    </article>`;
+                }
+                return `<article class="op-slide"><img class="op-slide__img" src="${s.src}" alt="${s.alt}"></article>`;
+            }).join("");
+
+            dotsWrap.innerHTML = slides.map((_, i) => `<button type="button" class="op-dot ${i === 0 ? "is-active" : ""}" data-index="${i}"></button>`).join("");
+            
+            index = 0; 
+            updateSlider();
+            bindDots();
+        }
+
+        function bindDots() {
+            dotsWrap.querySelectorAll(".op-dot").forEach(d => {
+                d.addEventListener("click", () => { index = Number(d.dataset.index); updateSlider(); });
+            });
+        }
+
+        function updateSlider() {
+            const total = DATA[currentTab].length;
+            if (total === 0) return;
+            track.style.transform = `translateX(${-index * 100}%)`;
+            dotsWrap.querySelectorAll(".op-dot").forEach((d, i) => d.classList.toggle("is-active", i === index));
+        }
+
+        document.querySelectorAll(".op-tab").forEach(t => {
+            t.addEventListener("click", () => {
+                document.querySelectorAll(".op-tab").forEach(x => x.classList.remove("is-active"));
+                t.classList.add("is-active");
+                currentTab = t.dataset.tab;
+                renderSlides();
+            });
+        });
+
+        document.getElementById("opPrev").addEventListener("click", () => { 
+            const len = DATA[currentTab]?.length || 1; 
+            index = (index - 1 + len) % len; 
+            updateSlider(); 
+        });
+        document.getElementById("opNext").addEventListener("click", () => { 
+            const len = DATA[currentTab]?.length || 1; 
+            index = (index + 1) % len; 
+            updateSlider(); 
+        });
+
+        renderSlides();
+    })();
+</script>
+{% endblock %}

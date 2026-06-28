@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block content %}
+
+<main class="op-char-detail">
+
+  <header class="op-char-detail__header">
+    <h1 style="margin:0;">{{ character.name }}</h1>
+    <div style="opacity:.75; margin-top:6px;">
+      속성: {{ character.attribute }} · 직업군: {{ character.job }} · 체인: {{ character.chain }}
+    </div>
+  </header>
+
+  <section class="op-char-detail__grid">
+
+    <div class="op-left">
+      <div class="op-card">
+        <h2 style="margin:0 0 6px;">{{ active_skill.name }}</h2>
+        <div style="opacity:.75; font-size:14px;">슬롯 {{ active_skill.slot }}/4{% if active_skill.tags %} · 태그: {{ active_skill.tags }}{% endif %}</div>
+        <hr style="border:none; border-top:1px solid #eee; margin:12px 0;">
+        <div style="white-space:pre-line; line-height:1.6;">{{ active_skill.description }}</div>
+
+        {% if active_skill.enhance_text %}
+          <hr style="border:none; border-top:1px solid #eee; margin:12px 0;">
+          <h3 style="margin:0 0 8px; font-size:15px;">강화 효과</h3>
+          <div style="white-space:pre-line; line-height:1.6;">{{ active_skill.enhance_text }}</div>
+        {% endif %}
+
+        {% if character.burst_skill and character.burst_skill.trigger_skill == active_skill.slot|stringformat:"s" %}
+        <div class="op-burst-box">
+            <div class="burst-header">
+                <span class="burst-label">🔥 BURST SKILL</span>
+                <span class="burst-ap">AP: {{ character.burst_skill.ap_cost }}</span>
+            </div>
+            
+            <div class="burst-list">
+                <div class="burst-row lv1"><span class="badge">Lv.1</span> {{ character.burst_skill.burst_1_desc }}</div>
+                <div class="burst-row lv2"><span class="badge">Lv.2</span> {{ character.burst_skill.burst_2_desc }}</div>
+                <div class="burst-row lv3"><span class="badge">Lv.3</span> {{ character.burst_skill.burst_3_desc }}</div>
+            </div>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+
+    <aside class="op-right">
+      <div class="op-card">
+        <h2 style="margin:0 0 10px;">스킬</h2>
+
+        <div class="op-skill-list">
+          {% for s in skills %}
+            <a class="op-skill-item {% if s.slot == selected_slot %}is-active{% endif %}"
+               href="{% url 'characters:character_detail' character.id %}?skill={{ s.slot }}">
+              <div class="op-skill-icon">
+                {% if s.icon %}
+                  <img src="{{ s.icon.url }}" alt="{{ s.name }}">
+                {% else %}
+                  <span>{{ s.slot }}</span>
+                {% endif %}
+              </div>
+              <div class="op-skill-name">{{ s.name }}</div>
+
+              {% if character.burst_skill and character.burst_skill.trigger_skill == s.slot|stringformat:"s" %}
+                <span style="font-size:12px; margin-left:auto;">🔥</span>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+
+      </div>
+    </aside>
+
+  </section>
+</main>
+
+<style>
+  .op-char-detail{ max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .op-char-detail__header{ margin: 6px 0 14px; }
+
+  .op-char-detail__grid{
+    display:grid;
+    grid-template-columns: 1fr 320px;
+    gap: 14px;
+    align-items:start;
+  }
+
+  .op-card{
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    background:#fff;
+    padding:14px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.02);
+  }
+
+  /* 기존 스킬 리스트 스타일 */
+  .op-skill-list{ display:grid; gap:10px; }
+
+  .op-skill-item{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:10px;
+    border:1px solid #eee;
+    border-radius:12px;
+    text-decoration:none;
+    color:inherit;
+    transition: all 0.2s;
+  }
+  .op-skill-item:hover { background: #f8f9fa; }
+  .op-skill-item.is-active{ border-color:#222; background: #f1f3f5; }
+
+  .op-skill-icon{
+    width:44px; height:44px;
+    border-radius:12px;
+    background:#f3f4f6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    flex-shrink: 0;
+  }
+  .op-skill-icon img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .op-skill-name{ font-weight:800; }
+
+  /* ✅ 신규 추가: 버스트 스킬 스타일 */
+  .op-burst-box {
+      margin-top: 20px;
+      background: #fff9db; /* 연한 노랑 배경 */
+      border: 2px solid #ffd43b; /* 진한 노랑 테두리 */
+      border-radius: 10px;
+      padding: 15px;
+      animation: fadeIn 0.3s ease-out;
+  }
+  .burst-header { display: flex; justify-content: space-between; margin-bottom: 12px; align-items: center; }
+  .burst-label { font-weight: 900; color: #e67700; font-size: 14px; }
+  .burst-ap { background: #343a40; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+  
+  .burst-list { display: flex; flex-direction: column; gap: 8px; }
+  .burst-row { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; color: #333; align-items: flex-start; }
+  .burst-row .badge { 
+      min-width: 45px; height: 22px; display: flex; align-items: center; justify-content: center; 
+      border-radius: 4px; color: white; font-weight: bold; font-size: 12px; flex-shrink: 0; margin-top: 2px;
+  }
+  .burst-row.lv1 .badge { background: #51cf66; }
+  .burst-row.lv2 .badge { background: #339af0; }
+  .burst-row.lv3 .badge { background: #fcc419; color: #333; }
+  
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px){
+    .op-char-detail__grid{ grid-template-columns: 1fr; }
+  }
+</style>
+
+{% endblock %}

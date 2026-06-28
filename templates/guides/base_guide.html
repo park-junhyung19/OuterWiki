@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "guides/guide_nav.html" %}
+
+<main class="op-guide-container">
+    <header class="op-guide-header">
+        <div class="op-guide-header__badge">BASE CAMP</div>
+        <h1 class="op-guide-header__title"> <span class="text-highlight">아지트 시설 강화 공략</span></h1>
+        <div class="op-guide-header__meta">
+            <span>강화 순서 최적화</span>
+            <span class="divider">|</span>
+            <span>시설 잠금 해제 순서</span>
+        </div>
+    </header>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">01</span> 시설 잠금 해제 순서</h2>
+        <div class="op-card__content">
+            <p class="mb-3">
+                아지트의 핵심 재화인 <strong>'안티매터(반물질)'</strong> 확보를 위해 아래 순서대로 시설을 개방하세요.
+            </p>
+            
+            <div class="unlock-flow">
+                <div class="flow-step">
+                    <span class="step-num">1</span>
+                    <span class="step-name">반입자 생성기</span>
+                </div>
+                <div class="flow-arrow">➜</div>
+                <div class="flow-step">
+                    <span class="step-num">2</span>
+                    <span class="step-name">탐색대</span>
+                </div>
+                <div class="flow-arrow">➜</div>
+                <div class="flow-step">
+                    <span class="step-num">3</span>
+                    <span class="step-name">물자 보급기</span>
+                </div>
+                <div class="flow-arrow">➜</div>
+                <div class="flow-step">
+                    <span class="step-num">4</span>
+                    <span class="step-name">정밀 제작기</span>
+                </div>
+            </div>
+
+            <div class="op-tip-box mt-3">
+                <strong>💡 왜 반입자 생성기부터?</strong>
+                시설 강화, 재화 수급 증가에 쓰이는 필수 재화를 생산하기 때문입니다.
+            </div>
+        </div>
+    </article>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">02</span> 시설 관리 강화 순서 & 팁</h2>
+        <p class="text-sub mb-3">중요도가 높은 순서대로 정리했습니다. 번호 순서대로 투자를 권장합니다.</p>
+        
+        <div class="facility-grid">
+            
+            <div class="facility-box priority-high">
+                <div class="facility-header">
+                    <span class="priority-badge p1">1순위</span>
+                    <h3>반입자 생성기</h3>
+                </div>
+                <div class="facility-body">
+                    <div class="facility-icon"></div>
+                    <ul class="check-list">
+                        <li><strong>강화 목표:</strong> 보상 누적 시간 & 에테르 획득량</li>
+                        <li><strong>수령 팁:</strong> 최대 <strong>18시간</strong>까지 보상이 누적됩니다. </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="facility-box priority-high">
+                <div class="facility-header">
+                    <span class="priority-badge p2">2순위</span>
+                    <h3>탐색대 본부</h3>
+                </div>
+                <div class="facility-body">
+                    <div class="facility-icon"></div>
+                    <ul class="check-list">
+                        <li><strong>추천 보상:</strong> 골드, 암시장(선물)</li>
+                        <li><strong>파견 팁:</strong> 가이드 퀘스트에 파견 퀘스트가 있으니 미리 해놓으세요</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="facility-box priority-mid">
+                <div class="facility-header">
+                    <span class="priority-badge p3">3순위</span>
+                    <h3>물자 보급기</h3>
+                </div>
+                <div class="facility-body">
+                    <div class="facility-icon"></div>
+                    <ul class="check-list">
+                        <li><strong>강화 팁:</strong> 중요도가 낮습니다. 
+                        <li><strong>구매 추천:</strong> 스킬책(초록/파랑), 유동적으로 구매하세요</li>
+                        <li><strong style="color:#ff6b6b;">주의:</strong> 장비는 물어보고 살 것</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="facility-box priority-event">
+                <div class="facility-header">
+                    <span class="priority-badge p4">4순위</span>
+                    <h3>케이트 공방</h3>
+                </div>
+                <div class="facility-body">
+                    <div class="facility-icon"></div>
+                    <ul class="check-list">
+                        <li><strong>제작 타이밍:</strong> 전설 장비 제작은 골드 소모가 심합니다.</li>
+                        <li><strong>핵심 팁:</strong> 반드시 <strong>"제작 비용 할인 이벤트"</strong> 기간에만 몰아서 제작하세요. 장비 초월 재료로 제작하세요.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="facility-box priority-low">
+                <div class="facility-header">
+                    <span class="priority-badge p5">자율</span>
+                    <h3>싱크로 룸</h3>
+                </div>
+                <div class="facility-body">
+                    <div class="facility-icon"></div>
+                    <ul class="check-list">
+                        <li><strong>강화 기준:</strong> 본인의 캐릭터 성장 속도에 맞춰 천천히 올리세요.</li>
+                        <li><strong>슬롯 확장:</strong> 에테르가 소모되는 단계는 꼭 필요한 경우에만 확장하세요.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </article>
+
+</main>
+
+<style>
+    /* --- 기본 변수 --- */
+    :root {
+        --bg-body: #0f1115; --bg-card: #1e293b; --accent-color: #00e5ff;
+        --text-main: #f1f5f9; --text-sub: #94a3b8; --border-color: rgba(255, 255, 255, 0.1);
+        
+        /* 우선순위 컬러 */
+        --p1-color: #ff6b6b; /* 1순위 (Red) */
+        --p2-color: #ff9f43; /* 2순위 (Orange) */
+        --p3-color: #feca57; /* 3순위 (Yellow) */
+        --p4-color: #a855f7; /* 이벤트 (Purple) */
+        --p5-color: #54a0ff; /* 자율 (Blue) */
+    }
+    body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Pretendard', sans-serif; line-height: 1.6; margin: 0; }
+
+    /* 네비게이션 & 레이아웃 (시스템 가이드와 동일) */
+    .op-guide-nav { background: rgba(15, 17, 21, 0.95); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .op-guide-nav__inner { max-width: 960px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; overflow-x: auto; }
+    .op-guide-nav__label { font-weight: 800; color: var(--accent-color); margin-right: 16px; white-space: nowrap; font-size: 14px; letter-spacing: 0.05em; }
+    .op-guide-nav__links { display: flex; gap: 8px; }
+    .op-guide-nav__links a { color: var(--text-sub); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; transition: all 0.2s; white-space: nowrap; }
+    .op-guide-nav__links a:hover, .op-guide-nav__links a.is-active { color: #fff; background-color: rgba(255, 255, 255, 0.1); }
+    .op-guide-nav__links a.is-active { color: var(--accent-color); border: 1px solid rgba(0, 229, 255, 0.2); }
+
+    .op-guide-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .op-guide-header { text-align: center; margin-bottom: 50px; }
+    .op-guide-header__badge { display: inline-block; background: var(--accent-color); color: #000; font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
+    .op-guide-header__title { font-size: 32px; margin: 0 0 16px; font-weight: 900; line-height: 1.3; }
+    .text-highlight { color: transparent; background: linear-gradient(to right, #00e5ff, #0099ff); -webkit-background-clip: text; }
+    .op-guide-header__meta { font-size: 14px; color: var(--text-sub); display: flex; justify-content: center; gap: 10px; }
+    .divider { color: var(--border-color); }
+
+    .op-card { background: var(--bg-card); border-radius: 16px; padding: 30px; margin-bottom: 24px; border: 1px solid var(--border-color); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    .op-card__title { font-size: 20px; font-weight: 700; margin: 0 0 20px; display: flex; align-items: center; color: #fff; }
+    .op-card__title .num { color: var(--accent-color); font-size: 14px; font-weight: 900; margin-right: 10px; background: rgba(0, 229, 255, 0.1); padding: 2px 6px; border-radius: 4px; }
+    
+    .op-tip-box { background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 16px; font-size: 13px; color: #94a3b8; border-left: 3px solid #ffd700; }
+    .op-tip-box strong { color: #ffd700; display: block; margin-bottom: 4px; font-size: 14px; }
+    .mb-3 { margin-bottom: 16px; } .mt-3 { margin-top: 16px; }
+
+    /* --- Unlock Flow (순서도) --- */
+    .unlock-flow { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 12px; flex-wrap: wrap; gap: 10px; }
+    .flow-step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .step-num { width: 24px; height: 24px; background: var(--accent-color); color: #000; border-radius: 50%; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+    .step-name { font-size: 13px; font-weight: 700; color: #fff; }
+    .flow-arrow { color: #555; font-weight: 700; }
+
+    /* --- Facility Grid --- */
+    .facility-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    
+    .facility-box { 
+        background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); 
+        border-radius: 12px; padding: 20px; display: flex; flex-direction: column; 
+        transition: transform 0.2s;
+    }
+    .facility-box:hover { transform: translateY(-3px); background: rgba(255,255,255,0.03); }
+
+    /* 우선순위별 테두리 색상 */
+    .facility-box.priority-high { border-top: 3px solid var(--p1-color); }
+    .facility-box.priority-mid { border-top: 3px solid var(--p3-color); }
+    .facility-box.priority-event { border-top: 3px solid var(--p4-color); }
+    .facility-box.priority-low { border-top: 3px solid var(--p5-color); }
+
+    .facility-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .facility-header h3 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+    
+    .priority-badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; color: #000; }
+    .priority-badge.p1 { background: var(--p1-color); }
+    .priority-badge.p2 { background: var(--p2-color); }
+    .priority-badge.p3 { background: var(--p3-color); }
+    .priority-badge.p4 { background: var(--p4-color); color: #fff; }
+    .priority-badge.p5 { background: var(--p5-color); }
+
+    .facility-body { display: flex; gap: 12px; }
+    .facility-icon { font-size: 28px; flex-shrink: 0; padding-top: 4px; }
+    
+    .check-list { list-style: none; padding: 0; margin: 0; font-size: 13px; color: #cbd5e0; line-height: 1.5; }
+    .check-list li { margin-bottom: 6px; position: relative; padding-left: 14px; }
+    .check-list li::before { content: "•"; color: var(--accent-color); position: absolute; left: 0; }
+    .check-list strong { color: #fff; }
+
+    @media (max-width: 600px) {
+        .unlock-flow { flex-direction: column; gap: 16px; }
+        .flow-arrow { transform: rotate(90deg); }
+        .facility-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+{% endblock %}

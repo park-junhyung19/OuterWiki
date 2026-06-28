@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}가챠 · 리세마라 | OuterPedia{% endblock %}
+
+{% block content %}
+<main class="op-guide">
+  <header class="op-guide__header">
+    <h1 class="op-guide__title">가챠 · 리세마라 가이드</h1>
+    <p class="op-guide__meta">기준 패치: 2025-12-14</p>
+  </header>
+
+  <section class="op-guide__section">
+    <h2>리세마라는 필수인가?</h2>
+    <p>리세마라는 초반 진행을 편하게 만들기 위한 선택 사항이며, 강제는 아니다.</p>
+  </section>
+
+  <section class="op-guide__section">
+    <h2>추천 리세 목표</h2>
+    <p>데미 루나·데미 아스테 같은 상위 딜러 1명 + 선별 3성 1명을 기본 목표로 삼으면 무난하다.</p>
+  </section>
+
+  <section class="op-guide__section">
+    <h2>리세 진행 순서 요약</h2>
+    <p>게스트로 접속 → 1–5까지 진행 → 에테르/티켓 수령 → 커스텀/데미 뽑기 후 만족하면 시작한다.</p>
+  </section>
+</main>
+
+<style>
+  .op-guide{
+    max-width: 960px;
+    margin: 24px auto 40px;
+    padding: 0 16px 40px;
+  }
+  .op-guide__header{
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+    padding-bottom: 12px;
+  }
+  .op-guide__title{
+    margin: 0 0 6px;
+    font-size: 28px;
+  }
+  .op-guide__meta{
+    margin: 0;
+    font-size: 14px;
+    opacity: .7;
+  }
+  .op-guide__section{
+    margin-bottom: 24px;
+  }
+  .op-guide__section h2{
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+  .op-guide__section p{
+    margin: 4px 0;
+    line-height: 1.6;
+  }
+</style>
+{% endblock %}

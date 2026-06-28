@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% block title %}OuterWiki - 장비 도감{% endblock %}
+
+{% block content %}
+
+<div class="op-guide-header">
+  <h1 class="op-guide-header__title">
+    <span class="text-highlight">EQUIPMENT LIST</span>
+  </h1>
+  <div class="op-guide-header__meta">
+    <span>궁금했던 장비 정보를 확인하세요</span>
+    <span class="divider">|</span>
+  </div>
+</div>
+
+<main class="character-page">
+
+  <aside class="character-filter-top">
+    <h2>필터</h2>
+    <div class="filter-container">
+      
+      <div class="filter-group">
+        <span class="filter-label">종류</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.type %}
+          <li>
+            <a class="game-btn {% if item.active %}active{% endif %}" href="{{ item.url }}">
+              <span class="btn-text">{{ item.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% if selected.type == "무기" or selected.type == "장신구" %}
+      <div class="filter-group">
+        <span class="filter-label">직업군</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.job %}
+          <li>
+            <a class="game-btn {% if item.active %}active{% endif %}" href="{{ item.url }}">
+              <span class="btn-text">{{ item.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="filter-group last-group">
+        <span class="filter-label">세트</span>
+        <ul class="filter-list">
+          {% for item in filter_ui.set %}
+          <li>
+            <a class="game-btn {% if item.active %}active{% endif %}" href="{{ item.url }}">
+              <span class="btn-text">{{ item.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+    </div>
+  </aside>
+
+  <section class="character-list">
+    <div class="eq-grid">
+      {% for e in equipments %}
+      <div class="char-card eq-card-custom">
+        
+        <div class="eq-card-header">
+          <div class="char-img-wrap eq-thumb">
+            {% if e.image %}
+              <img src="{{ e.image.url }}" alt="{{ e.name }}">
+            {% else %}
+              <div class="no-image">IMG</div>
+            {% endif %}
+          </div>
+
+          <div class="eq-info-box">
+            <h3 class="eq-name">{{ e.name }}</h3>
+            <div class="eq-badges">
+              <span class="badge type-badge">{{ e.type }}</span>
+              
+              {% if e.type == "무기" or "장신구" in e.type or "탈리스만" in e.type or "액세서리" in e.type %}
+                <span class="badge job-badge">{{ e.job|default:"공용" }}</span>
+              {% endif %}
+
+              {% if e.set_name %}
+                <span class="badge set-badge">{{ e.set_name }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="eq-card-body">
+          {% if e.type == "무기" and e.passive_text %}
+            <div class="passive-box weapon">
+              <strong class="passive-label"> 무기 패시브</strong>
+              <p class="passive-text">{{ e.passive_text }}</p>
+            </div>
+          
+          {% elif "장신구" in e.type or "탈리스만" in e.type or "액세서리" in e.type %}
+             {% if e.passive_text %}
+                <div class="passive-box weapon">
+                  <strong class="passive-label"> 장비 효과</strong>
+                  <p class="passive-text">{{ e.passive_text }}</p>
+                </div>
+             {% else %}
+                {% if e.desc1 or e.desc2 %}
+                    <div class="desc-box">
+                       <p>· {{ e.desc1 }}</p>
+                       {% if e.desc2 %}<p>· {{ e.desc2 }}</p>{% endif %}
+                    </div>
+                {% else %}
+                    <div class="empty-desc">추가 정보가 없습니다.</div>
+                {% endif %}
+             {% endif %}
+
+          {% else %}
+            {% if e.desc1 or e.desc2 %}
+            <div class="desc-box">
+              <p>· {{ e.desc1 }}</p>
+              {% if e.desc2 %}<p>· {{ e.desc2 }}</p>{% endif %}
+              {% if e.desc3 %}<p>· {{ e.desc3 }}</p>{% endif %}
+            </div>
+            {% else %}
+            <div class="empty-desc">추가 정보가 없습니다.</div>
+            {% endif %}
+          {% endif %}
+        </div>
+
+      </div>
+      {% empty %}
+      <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #64748b;">
+        조건에 맞는 장비가 없습니다.
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</main>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+/* ✅ 1. 기본 배경 및 폰트 설정 */
+body {
+    font-family: 'Pretendard', sans-serif !important;
+    background-color: #0f1115 !important;
+    margin: 0;
+    padding: 0;
+    color: #e2e8f0 !important;
+}
+
+/* ✅ 2. [수정됨] 텍스트 하이라이트 (그라데이션 효과) 추가 */
+.text-highlight {
+    background: linear-gradient(135deg, #00e5ff, #7000ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
+
+.op-guide-header__title {
+    font-size: 36px;
+    font-weight: 900;
+    margin: 10px 0 16px;
+    line-height: 1.3;
+    /* 기존의 단순 흰색+그림자 대신 깔끔하게 처리 */
+    color: #fff; 
+}
+
+/* 아래는 기존 스타일 유지 */
+.character-page {
+    display: block; 
+    width: 100%; 
+    max-width: 1100px;
+    margin: 0 auto; 
+    padding-bottom: 80px;
+}
+
+/* 필터 박스 디자인 */
+.character-filter-top {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.7) !important; 
+    backdrop-filter: blur(12px) !important;
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin: 0 auto 40px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.character-filter-top h2 { font-size: 20px; font-weight: 800; margin-bottom: 12px; color: #fff; }
+
+.filter-group {
+    display: flex; align-items: center; gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.filter-group.last-group { border-bottom: none; }
+.filter-label { width: 70px; font-size: 14px; color: #94a3b8; font-weight: 600; flex-shrink: 0; }
+.filter-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+
+/* 버튼 스타일 */
+.game-btn {
+    display: flex; align-items: center; justify-content: center;
+    height: 40px; min-width: 48px; padding: 0 16px; 
+    background: linear-gradient(145deg, #2d3748, #232b38) !important;
+    border: none !important; border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 2px 4px rgba(0,0,0,0.2);
+    color: #cbd5e0 !important; text-decoration: none; font-size: 13px; font-weight: 700; 
+    transition: all 0.2s ease;
+}
+
+.game-btn.active {
+    background: #00e5ff !important; 
+    color: #0f172a !important;
+    box-shadow: inset 0 0 0 2px #00e5ff, 0 0 15px rgba(0, 229, 255, 0.6) !important;
+}
+
+/* 그리드 및 카드 스타일 */
+.eq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+.char-card {
+    background: #1e293b !important; 
+    border: 1px solid #334155 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+.char-card:hover { transform: translateY(-4px); border-color: #64748b !important; }
+.eq-card-header { display: flex; gap: 15px; padding: 16px; border-bottom: 1px solid #334155; align-items: center; }
+.eq-thumb {
+    width: 64px; height: 64px; flex-shrink: 0;
+    border-radius: 8px; border: 1px solid #334155;
+    background: #0f172a; display: flex; align-items: center; justify-content: center;
+}
+.eq-thumb img { width: 90%; height: 90%; object-fit: contain; }
+.eq-name { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: #fff; }
+.eq-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+.badge { font-size: 10px; padding: 3px 6px; border-radius: 4px; font-weight: 700; }
+.type-badge { background: #334155; color: #cbd5e0; }
+.job-badge { background: #312e81; color: #a5b4fc; }
+.set-badge { background: #064e3b; color: #6ee7b7; }
+.eq-card-body { padding: 16px; background: rgba(0,0,0,0.15); min-height: 80px; }
+
+.passive-box { border-radius: 8px; padding: 10px; }
+.passive-box.weapon { background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.15); }
+.passive-box.weapon .passive-label { color: #00e5ff; }
+
+.passive-label { display: block; font-size: 12px; margin-bottom: 4px; font-weight: 800; }
+.passive-text, .desc-box p { margin: 0; font-size: 13px; color: #cbd5e0; line-height: 1.5; }
+.empty-desc { font-size: 13px; color: #64748b; text-align: center; margin-top: 10px; }
+
+@media (max-width: 768px) {
+    .eq-grid { grid-template-columns: 1fr; }
+    .character-filter-top { padding: 20px; }
+}
+</style>
+{% endblock %}

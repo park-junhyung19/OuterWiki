@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+{% block title %}OuterWiki - STRATEGY{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    /* ===== Global & Background ===== */
+    body {
+        background: linear-gradient(rgba(15, 17, 21, 0.85), rgba(15, 17, 21, 0.95)), 
+                    url('/static/img/home-bg.jpg') no-repeat center top fixed !important;
+        background-size: cover !important;
+        background-color: #0f1115 !important;
+        margin: 0;
+        font-family: 'Pretendard', -apple-system, sans-serif;
+        color: #ffffff;
+    }
+
+    .page-shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 60px 20px 100px;
+    }
+
+    /* ===== Header Section ===== */
+    .strat-header {
+        text-align: center;
+        margin-bottom: 60px;
+        animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .strat-header-title {
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: -1.5px;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #ffffff 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 5px 15px rgba(59, 130, 246, 0.3));
+    }
+
+    .strat-header-subtitle {
+        color: #94a3b8;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    /* ===== Controls & Filters ===== */
+    .strat-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .cat-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .cat-btn {
+        padding: 10px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.03);
+        color: #94a3b8;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+    }
+
+    .cat-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .cat-btn.active {
+        background: #2563eb;
+        color: #fff;
+        border-color: #3b82f6;
+        box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .sort-group {
+        display: flex;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 4px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sort-btn {
+        padding: 8px 18px;
+        border-radius: 7px;
+        text-decoration: none;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .sort-btn.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    /* ===== Strategy Cards Grid ===== */
+    .strat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 35px;
+    }
+
+    .strat-card {
+        background: rgba(23, 23, 23, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        backdrop-filter: blur(20px);
+        position: relative;
+        cursor: pointer;
+    }
+
+    .strat-card:hover {
+        transform: translateY(-15px);
+        background: rgba(30, 41, 59, 0.7);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 20px rgba(37, 99, 235, 0.15);
+    }
+
+    .strat-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 24px;
+        padding: 1.5px;
+        background: linear-gradient(135deg, #3b82f6, transparent, #3b82f6);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: 0.5s;
+    }
+
+    .strat-thumb {
+        height: 200px;
+        background: #020617;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .strat-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .strat-card:hover .strat-thumb img {
+        transform: scale(1.1) rotate(1deg);
+        filter: brightness(1.2);
+    }
+
+    .strat-thumb::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, transparent 50%);
+    }
+
+    .link-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #2563eb;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 900;
+        padding: 4px 10px;
+        border-radius: 6px;
+        z-index: 2;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .strat-body {
+        padding: 28px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        z-index: 1;
+    }
+
+    .strat-cat {
+        font-size: 11px;
+        color: #60a5fa;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        background: rgba(37, 99, 235, 0.15);
+        width: fit-content;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+
+    .strat-title {
+        font-size: 21px;
+        font-weight: 800;
+        color: #f8fafc;
+        margin-bottom: 24px;
+        line-height: 1.45;
+        height: 60px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .strat-meta {
+        margin-top: auto;
+        font-size: 13px;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 20px;
+    }
+
+    /* ===== Modal Customization ===== */
+    .modal-content {
+        background: #1a1d23;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        color: #f8fafc;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 25px 30px;
+    }
+
+    .modal-title { font-weight: 800; font-size: 22px; color: #fff; }
+
+    .modal-body-detail {
+        background: #ffffff;
+        color: #333333;
+        padding: 40px;
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+    
+    .detail-category { color: #1976d2; font-weight: 700; margin-bottom: 10px; font-size: 15px; }
+    .detail-title { font-weight: 900; margin-bottom: 20px; color: #212529; font-size: 28px; line-height: 1.3; }
+    .detail-meta-text { color: #868e96; font-size: 14px; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+    .detail-content-text { line-height: 1.8; font-size: 16px; white-space: pre-wrap; color: #333; }
+
+    .iframe-container {
+        width: 100%;
+        height: 75vh;
+        background: #fff;
+    }
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .modal-footer {
+        background: #1a1d23;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 20px 30px;
+        color: #94a3b8;
+        font-size: 14px;
+    }
+
+    .empty-state {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 140px 0;
+        background: rgba(255,255,255,0.02);
+        border-radius: 40px;
+        border: 2px dashed rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 768px) {
+        .strat-header-title { font-size: 36px; }
+        .strat-controls { flex-direction: column-reverse; }
+        .strat-grid { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <header class="strat-header">
+        <h2 class="strat-header-title">STRATEGY ARCHIVE</h2>
+        <p class="strat-header-subtitle">승리를 위한 최적의 전술과 검증된 데이터를 탐색하세요</p>
+    </header>
+
+    <div class="strat-controls">
+        <div class="cat-grid">
+            <a href="?sort={{ sort }}" class="cat-btn {% if not current_category %}active{% endif %}">ALL</a>
+            <a href="?category=entry&sort={{ sort }}" class="cat-btn {% if current_category == 'entry' %}active{% endif %}">입문/리세</a>
+            <a href="?category=battle&sort={{ sort }}" class="cat-btn {% if current_category == 'battle' %}active{% endif %}">파티/전투</a>
+            <a href="?category=gear&sort={{ sort }}" class="cat-btn {% if current_category == 'gear' %}active{% endif %}">장비 세팅</a>
+            <a href="?category=growth&sort={{ sort }}" class="cat-btn {% if current_category == 'growth' %}active{% endif %}">성장 던전</a>
+            <a href="?category=strength&sort={{ sort }}" class="cat-btn {% if current_category == 'strength' %}active{% endif %}">내실</a>
+            <a href="?category=challenge&sort={{ sort }}" class="cat-btn {% if current_category == 'challenge' %}active{% endif %}">도전 콘텐츠</a>
+            <a href="?category=guild&sort={{ sort }}" class="cat-btn {% if current_category == 'guild' %}active{% endif %}">길드</a>
+            <a href="?category=daily&sort={{ sort }}" class="cat-btn {% if current_category == 'daily' %}active{% endif %}">일과/숙제</a>
+            <a href="?category=cash&sort={{ sort }}" class="cat-btn {% if current_category == 'cash' %}active{% endif %}">현질 공략</a>
+        </div>
+
+        <div class="sort-group">
+            <a href="?category={{ current_category|default:'' }}&sort=created" class="sort-btn {% if sort != 'views' %}active{% endif %}">최신</a>
+            <a href="?category={{ current_category|default:'' }}&sort=views" class="sort-btn {% if sort == 'views' %}active{% endif %}">인기 많은 글</a>
+        </div>
+    </div>
+
+    <div class="strat-grid">
+        {% for s in strategies %}
+        <div class="strat-card" 
+             data-bs-toggle="modal" 
+             data-bs-target="#modal-{{ s.pk }}" 
+             onclick="updateViewCount({{ s.pk }})">
+            
+            <div class="strat-thumb">
+                {% if s.thumbnail %}
+                    <img src="{{ s.thumbnail.url }}" alt="{{ s.title }}">
+                {% else %}
+                    <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle, #1e293b 0%, #020617 100%);">
+                        <i class="fas fa-scroll" style="font-size: 50px; color: rgba(255,255,255,0.05);"></i>
+                    </div>
+                {% endif %}
+                
+                {% if s.link_url %}
+                    <span class="link-badge"><i class="fas fa-external-link-alt"></i> WEB</span>
+                {% endif %}
+            </div>
+
+            <div class="strat-body">
+                <div class="strat-cat">{{ s.get_category_display }}</div>
+                <div class="strat-title">{{ s.title }}</div>
+                
+                <div class="strat-meta">
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <span class="author-name">
+                            <i class="fa-solid fa-user-pen"></i> 
+                            {{ s.author_name|default:"관리자" }}
+                        </span>
+                        <span id="view-count-text-{{ s.pk }}"><i class="fa-regular fa-eye"></i> {{ s.views }}</span>
+                    </div>
+                    <span><i class="fa-regular fa-calendar"></i> {{ s.created_at|date:"Y.m.d" }}</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-ghost" style="font-size: 60px; color: rgba(255,255,255,0.05); margin-bottom: 25px; display: block;"></i>
+            <p style="color: #64748b; font-weight: 600; font-size: 18px;">아직 등록된 전술이 없습니다.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% for s in strategies %}
+<div class="modal fade" id="modal-{{ s.pk }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">상세 공략 정보</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body p-0">
+                {% if s.link_url %}
+                    <div class="iframe-container">
+                        <iframe src="{{ s.link_url }}" loading="lazy"></iframe>
+                    </div>
+                {% else %}
+                    <div class="modal-body-detail">
+                        <div class="detail-category">{{ s.get_category_display }}</div>
+                        <h1 class="detail-title">{{ s.title }}</h1>
+                        <div class="detail-meta-text">
+                            작성자: {{ s.author_name|default:"관리자" }} | 
+                            작성일: {{ s.created_at|date:"Y.m.d H:i" }} | 
+                            조회수: <span id="modal-view-count-{{ s.pk }}">{{ s.views }}</span>
+                        </div>
+                        
+                        {% if s.thumbnail %}
+                            <img src="{{ s.thumbnail.url }}" style="width: 100%; border-radius: 15px; margin-bottom: 25px;">
+                        {% endif %}
+                        
+                        <div class="detail-content-text">
+                            {{ s.content }}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="modal-footer d-flex justify-content-between">
+                <span><i class="fa-solid fa-user-pen"></i> {{ s.author_name|default:"관리자" }}</span>
+                <div>
+                    {% if s.link_url %}
+                        <a href="{{ s.link_url }}" target="_blank" class="btn btn-primary btn-sm me-2">새 창에서 보기</a>
+                    {% endif %}
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function updateViewCount(pk) {
+    fetch(`/strategies/increase-view/${pk}/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === 'success') {
+            // 카드 리스트 조회수 업데이트
+            const listElem = document.getElementById(`view-count-text-${pk}`);
+            if(listElem) listElem.innerHTML = `<i class="fa-regular fa-eye"></i> ${data.views}`;
+            
+            // 모달 내부 조회수 업데이트
+            const modalElem = document.getElementById(`modal-view-count-${pk}`);
+            if(modalElem) modalElem.innerText = data.views;
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+</script>
+{% endblock %}

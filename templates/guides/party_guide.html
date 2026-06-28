@@ -1,0 +1,423 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "guides/guide_nav.html" %}
+
+
+<main class="op-guide-container">
+    <header class="op-guide-header">
+        <div class="op-guide-header__badge">STRATEGY</div>
+        <h1 class="op-guide-header__title"> <span class="text-highlight">파티 조합 가이드</span></h1>
+        <div class="op-guide-header__meta">
+            <span>⚔️ 역할 분담의 정석</span>
+            <span class="divider">|</span>
+            <span>🛡️ 생존과 딜링의 균형</span>
+        </div>
+    </header>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">01</span> 추천 파티 조합 예시</h2>
+        <div class="op-card__content">
+            <p style="margin-bottom: 20px;">
+                아우터플레인은 <strong>버퍼 + 딜러 + 힐러</strong>의 시너지가 매우 중요합니다.<br>
+                아래 <strong>0티어 종결 파티</strong>를 목표로 하되, 없는 캐릭터는 대체 영웅을 사용하세요.
+            </p>
+            
+            <div class="deck-box main-deck">
+                <div class="deck-header">
+                    <span class="deck-badge endgame">👑 0티어 종결 파티</span>
+                    <span class="deck-desc">최강 효율 (버퍼 + 2딜러 + 힐러)</span>
+                </div>
+                
+                <div class="deck-slots">
+                    {% for slot in ex_endgame %}
+                    <div class="deck-slot">
+                        <div class="slot-role">{{ slot.role }}</div>
+                        <div class="slot-char js-open-char" {% if slot.char %}data-char-id="{{ slot.char.id }}"{% endif %}>
+                            {% if slot.char and slot.char.image %}
+                                <img src="{{ slot.char.image.url }}" alt="{{ slot.char.name }}">
+                            {% else %}
+                                <div class="slot-empty">{{ slot.char.name|default:"?" }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="slot-name">{{ slot.char.name|default:"미보유" }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <p class="deck-tip">
+                    <strong>발렌타인</strong>의 치명타 버프와 <strong>루나/비엘라</strong>의 압도적인 딜링으로 적을 녹입니다.
+                </p>
+            </div>
+
+            <div class="sub-guide-box mt-4">
+                <h3 class="sub-title">🔄 파츠가 부족하다면? (대체 영웅)</h3>
+                
+                <div class="sub-row">
+                    <div class="sub-label">
+                        <span class="role-badge deal">딜러 대체</span>
+                        <span class="sub-desc">루나/비엘라 X</span>
+                    </div>
+                    <div class="sub-char-grid">
+                        {% for char in sub_dealers %}
+                        <div class="sub-char-item js-open-char" {% if char %}data-char-id="{{ char.id }}"{% endif %}>
+                            <div class="sub-img">
+                                {% if char and char.image %}<img src="{{ char.image.url }}">{% endif %}
+                            </div>
+                            <div class="sub-name">{{ char.name|default:"?" }}</div>
+                        </div>
+                        {% empty %}<span class="no-data">대체 없음</span>{% endfor %}
+                    </div>
+                </div>
+
+                <div class="sub-row">
+                    <div class="sub-label">
+                        <span class="role-badge heal">힐러 대체</span>
+                        <span class="sub-desc">모나드 에바 X</span>
+                    </div>
+                    <div class="sub-char-grid">
+                        {% for char in sub_healers %}
+                        <div class="sub-char-item js-open-char" {% if char %}data-char-id="{{ char.id }}"{% endif %}>
+                            <div class="sub-img">
+                                {% if char and char.image %}<img src="{{ char.image.url }}">{% endif %}
+                            </div>
+                            <div class="sub-name">{{ char.name|default:"?" }}</div>
+                        </div>
+                        {% empty %}<span class="no-data">대체 없음</span>{% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </article>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">02</span> 역할별 추천 캐릭터</h2>
+        
+        <div class="role-detail-list">
+            
+            <div class="role-section">
+                <h3 class="role-title-large"><span class="role-badge buff">BUFFER</span> 아군의 능력을 극대화</h3>
+                <p class="role-desc">파티의 <strong>핵심 엔진</strong>입니다. 가장 먼저 육성해야 합니다.</p>
+                <div class="char-grid mini-grid">
+                    {% for guide in party_buffers %}
+                    <div class="char-box js-open-char" data-char-id="{{ guide.character.id }}">
+                        <div class="char-img-wrap">
+                            {% if guide.character.image %}<img src="{{ guide.character.image.url }}" class="char-img">{% endif %}
+                        </div>
+                        <div class="char-name">{{ guide.character.name }}</div>
+                        <div class="char-desc text-accent">{{ guide.comment }}</div>
+                    </div>
+                    {% empty %}<p class="no-data">등록된 버퍼 없음</p>{% endfor %}
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <div class="role-section">
+                <h3 class="role-title-large"><span class="role-badge deal">DEALER</span> 적을 섬멸하는 검</h3>
+                <p class="role-desc"><strong>속성 우위</strong>를 점하는 것이 딜링에 매우 중요합니다.</p>
+                <div class="char-grid mini-grid">
+                    {% for guide in party_dealers %}
+                    <div class="char-box js-open-char" data-char-id="{{ guide.character.id }}">
+                        <div class="char-img-wrap">
+                            {% if guide.character.image %}<img src="{{ guide.character.image.url }}" class="char-img">{% endif %}
+                        </div>
+                        <div class="char-name">{{ guide.character.name }}</div>
+                        <div class="char-desc">{{ guide.comment }}</div>
+                    </div>
+                    {% empty %}<p class="no-data">등록된 딜러 없음</p>{% endfor %}
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <div class="role-section">
+                <h3 class="role-title-large"><span class="role-badge heal">HEALER</span> 파티의 생명선</h3>
+                <p class="role-desc">장기전이 될수록 힐러의 유지력이 클리어 여부를 가릅니다.</p>
+                <div class="char-grid mini-grid">
+                    {% for guide in party_healers %}
+                    <div class="char-box js-open-char" data-char-id="{{ guide.character.id }}">
+                        <div class="char-img-wrap">
+                            {% if guide.character.image %}<img src="{{ guide.character.image.url }}" class="char-img">{% endif %}
+                        </div>
+                        <div class="char-name">{{ guide.character.name }}</div>
+                        <div class="char-desc">{{ guide.comment }}</div>
+                    </div>
+                    {% empty %}<p class="no-data">등록된 힐러 없음</p>{% endfor %}
+                </div>
+            </div>
+
+            <hr class="section-divider">
+
+            <div class="role-section">
+                <h3 class="role-title-large"><span class="role-badge tank">TANKER</span> 아군을 지키는 방패</h3>
+                <p class="role-desc"><strong>도발</strong> 스킬로 적의 공격을 자신에게 집중시킵니다.</p>
+                <div class="char-grid mini-grid">
+                    {% for guide in party_tanks %}
+                    <div class="char-box js-open-char" data-char-id="{{ guide.character.id }}">
+                        <div class="char-img-wrap">
+                            {% if guide.character.image %}<img src="{{ guide.character.image.url }}" class="char-img">{% endif %}
+                        </div>
+                        <div class="char-name">{{ guide.character.name }}</div>
+                        <div class="char-desc">{{ guide.comment }}</div>
+                    </div>
+                    {% empty %}<p class="no-data">등록된 탱커 없음</p>{% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </article>
+
+    <article class="op-card">
+        <h2 class="op-card__title"><span class="num">03</span> 스킬 체인 구성 팁</h2>
+        <div class="op-card__content">
+            <p>
+                전투 중 <strong>버스트 게이지</strong>가 모이면 강력한 연계 공격인 '스킬 체인'을 사용할 수 있습니다.
+            </p>
+            <ul class="check-list mt-2">
+                <li><strong>스타터 (Starter):</strong> 먼저 체인을 시작합니다.</li>
+                <li><strong>컴패니언 (Companion):</strong> 스타터 다음으로 체인을 사용합니다 (2,3번째 슬롯).</li>
+                <li><strong>피니셔 (Finisher):</strong> 마지막에 강력한 일격을 날리며 체인을 마무리합니다.</li>
+            </ul>
+            <p class="text-center mt-4 text-accent" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:15px;">
+                체인 시스템에 맞춰 꼭 챙겨갈 필요는 없습니다!
+            </p>
+        </div>
+    </article>
+
+</main>
+
+<style>
+    /* --- CSS Variables & Reset --- */
+    :root {
+        --bg-body: #0f1115;      /* 아주 어두운 남색 배경 */
+        --bg-card: #1e293b;      /* 카드 배경 */
+        --bg-card-hover: #263345;
+        --accent-color: #00e5ff; /* 형광 시안색 (포인트) */
+        --text-main: #f1f5f9;    /* 메인 텍스트 (흰색에 가까움) */
+        --text-sub: #94a3b8;     /* 서브 텍스트 (회색) */
+        --border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        font-family: 'Pretendard', sans-serif;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* --- Navigation --- */
+    .op-guide-nav {
+        background: rgba(15, 17, 21, 0.95);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+    }
+    .op-guide-nav__inner {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        overflow-x: auto;
+    }
+    .op-guide-nav__label {
+        font-weight: 800;
+        color: var(--accent-color);
+        margin-right: 16px;
+        white-space: nowrap;
+        font-size: 14px;
+        letter-spacing: 0.05em;
+    }
+    .op-guide-nav__links {
+        display: flex;
+        gap: 8px;
+    }
+    .op-guide-nav__links a {
+        color: var(--text-sub);
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    .op-guide-nav__links a:hover,
+    .op-guide-nav__links a.is-active {
+        color: #fff;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    .op-guide-nav__links a.is-active {
+        color: var(--accent-color);
+        border: 1px solid rgba(0, 229, 255, 0.2);
+    }
+
+    /* --- Layout Container --- */
+    .op-guide-container {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* --- Header --- */
+    .op-guide-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .op-guide-header__badge {
+        display: inline-block;
+        background: var(--accent-color);
+        color: #000;
+        font-weight: 800;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+    }
+    .op-guide-header__title {
+        font-size: 32px;
+        margin: 0 0 16px;
+        font-weight: 900;
+        line-height: 1.3;
+    }
+    .text-highlight {
+        color: transparent;
+        background: linear-gradient(to right, #00e5ff, #0099ff);
+        -webkit-background-clip: text;
+    }
+    .op-guide-header__meta {
+        font-size: 14px;
+        color: var(--text-sub);
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    .divider { color: var(--border-color); }
+
+    /* --- Card Styles --- */
+    .op-card {
+        background: var(--bg-card);
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 24px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    .op-card__title {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 20px;
+        display: flex;
+        align-items: center;
+        color: #fff;
+    }
+    .op-card__title .num {
+        color: var(--accent-color);
+        font-size: 14px;
+        font-weight: 900;
+        margin-right: 10px;
+        background: rgba(0, 229, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .mt-4 { margin-top: 24px; }
+    .text-center { text-align: center; }
+    .text-accent { color: var(--accent-color); font-weight: 700; }
+    .text-sub { font-size: 14px; color: var(--text-sub); }
+
+    /* --- Deck Recipe Styles (0티어 종결 파티) --- */
+    .deck-box { 
+        background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); 
+        border-radius: 12px; padding: 20px; display: flex; flex-direction: column;
+        border-left: 4px solid var(--accent-color); /* 강조 */
+    }
+    
+    .deck-header { 
+        display: flex; justify-content: space-between; align-items: center; 
+        margin-bottom: 16px; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 12px;
+    }
+    .deck-badge { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 4px; color: #000; }
+    .deck-badge.endgame { background: #00e5ff; }
+    .deck-desc { font-size: 12px; color: #94a3b8; }
+
+    .deck-slots { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+    .deck-slot { text-align: center; flex: 1; }
+    
+    .slot-role { font-size: 11px; color: #cbd5e0; margin-bottom: 6px; font-weight: 600; }
+    .slot-char { 
+        width: 100%; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; 
+        border: 1px solid rgba(255,255,255,0.2); background: #1e293b; cursor: pointer; position: relative;
+    }
+    .slot-char img { width: 100%; height: 100%; object-fit: cover; transition: .2s; }
+    .slot-char:hover img { transform: scale(1.1); }
+    .slot-empty { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #555; }
+    .slot-name { font-size: 12px; color: #fff; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+
+    .deck-tip { font-size: 13px; color: #cbd5e0; line-height: 1.5; background: rgba(255,255,255,0.03); padding: 12px; border-radius: 8px; margin-top: auto; }
+
+    /* --- 대체 캐릭터 박스 --- */
+    .sub-guide-box {
+        background: rgba(255,255,255,0.03); border-radius: 12px; padding: 20px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+    .sub-title { font-size: 15px; color: #fff; margin: 0 0 16px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
+    
+    .sub-row { display: flex; align-items: center; margin-bottom: 16px; }
+    .sub-row:last-child { margin-bottom: 0; }
+    
+    .sub-label { width: 110px; margin-right: 20px; flex-shrink: 0; }
+    .sub-desc { display: block; font-size: 11px; color: #777; margin-top: 4px; }
+    
+    .sub-char-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .sub-char-item { width: 72px; cursor: pointer; text-align: center; }
+    .sub-char-item:hover .sub-img { border-color: var(--accent-color); transform: translateY(-2px); }
+    
+    .sub-img { 
+        width: 60px; height: 60px; border-radius: 50%; overflow: hidden; 
+        border: 2px solid rgba(255,255,255,0.2); margin: 0 auto 6px; transition: .2s; background:#000;
+    }
+    .sub-img img { width: 100%; height: 100%; object-fit: cover; }
+    .sub-name { font-size: 12px; color: #ccc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+
+    .role-badge { font-size: 12px; padding: 2px 6px; border-radius: 4px; font-weight: 700; display: inline-block; color: #000; margin: 0 2px; }
+    .role-badge.buff { background: #ff9f43; } 
+    .role-badge.deal { background: #ff6b6b; } 
+    .role-badge.heal { background: #1dd1a1; } 
+    .role-badge.tank { background: #54a0ff; }
+
+    .mini-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .mini-char-item { width: 50px; cursor: pointer; text-align: center; }
+    .mini-char-item .mini-img { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); margin: 0 auto 4px; }
+    .mini-char-item .mini-img img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-char-item .mini-name { font-size: 10px; color: #aaa; }
+
+    .role-section { margin-bottom: 30px; }
+    .role-title-large { display: flex; align-items: center; gap: 12px; font-size: 18px; color: #fff; margin-bottom: 8px; }
+    .role-desc { font-size: 14px; color: var(--text-sub); margin-bottom: 16px; line-height: 1.6; }
+    .section-divider { border: 0; border-top: 1px dashed rgba(255,255,255,0.1); margin: 30px 0; }
+    
+    .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .char-box { background: rgba(255, 255, 255, 0.03); border-radius: 8px; padding: 12px; text-align: center; border: 1px solid transparent; transition: transform 0.2s; cursor: pointer; }
+    .char-box:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.06); }
+    .char-img-wrap { width: 60px; height: 60px; margin: 0 auto 8px; border-radius: 50%; overflow: hidden; background-color: #000; border: 2px solid rgba(255,255,255,0.1); }
+    .char-img { width: 100%; height: 100%; object-fit: cover; }
+    .char-name { font-weight: 700; color: #fff; margin-bottom: 4px; font-size: 13px; }
+    .char-desc { font-size: 11px; color: var(--text-sub); }
+    .no-data { font-size: 12px; color: #555; padding: 10px; }
+    
+    .check-list { list-style: none; padding: 0; }
+    .check-list li { padding: 8px 0; border-bottom: 1px dashed var(--border-color); }
+    .check-list li::before { content: "✔"; color: var(--accent-color); margin-right: 8px; }
+
+    @media (max-width: 768px) { 
+        .char-grid, .mini-grid { grid-template-columns: 1fr 1fr; } 
+        .deck-slots { gap: 4px; }
+        .sub-row { flex-direction: column; align-items: flex-start; }
+        .sub-label { margin-bottom: 12px; }
+    }
+</style>
+
+{% endblock %}
